@@ -11,6 +11,7 @@ import { confirmationView, readConfirmation, type StoredConfirmation } from "@/l
 import { formatDateTime } from "@/lib/booking/format";
 import { CHECKOUT_SESSION_KEY, takeStoredValue } from "@/lib/booking/sensitive-url";
 
+const receiptLink = <a className={secondaryButtonClass} href="https://lifeisawesome.se/kvitto?typ=bokning" referrerPolicy="no-referrer">Hämta bokningskvitto hos LIA</a>;
 const POLL_INTERVAL_MS = 2_000;
 const POLL_ATTEMPTS = 30;
 const SESSION_ID = /^cs_[a-zA-Z0-9_]{8,255}$/;
@@ -88,11 +89,13 @@ function ConfirmationDetails() {
 
   if (view === "missing") return <Notice>{t.detailsMissing}</Notice>;
 
-  if (view === "checking") {
-    if (!timedOut) return <Notice>{t.waitingForPayment}</Notice>;
+  if (view === "checking" || view === "unverified") {
+    if (view === "checking" && !timedOut) return <Notice>{t.waitingForPayment}</Notice>;
     return (
       <div className="space-y-4" data-testid="booking-payment-pending" role="status">
         <Notice>{t.paymentNotConfirmed}</Notice>
+        <Link href="/kontakt" className={secondaryButtonClass}>Kontakta oss om bokningen</Link>
+        {receiptLink}
       </div>
     );
   }
@@ -102,6 +105,8 @@ function ConfirmationDetails() {
       <div className="space-y-2" data-testid="booking-payment-review" role="status">
         <h2 className="text-2xl text-hoa-ink md:text-3xl">{t.paymentReviewTitle}</h2>
         <p className="text-hoa-ink-muted">{t.paymentReviewLead}</p>
+        <Link href="/kontakt" className={secondaryButtonClass}>Kontakta oss om bokningen</Link>
+        {receiptLink}
       </div>
     );
   }
@@ -139,6 +144,7 @@ function ConfirmationDetails() {
         <p className="text-hoa-ink-muted">{t.confirmedLead}</p>
       </div>
       {details ? <BookingSummary details={details} /> : null}
+      {paid && receiptLink}
       {ics || details ? (
         <button type="button" className={secondaryButtonClass} onClick={addToCalendar}>
           {t.downloadIcs}

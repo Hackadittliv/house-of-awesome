@@ -43,7 +43,7 @@ function parse(raw: string | null): StoredConfirmation | null {
   }
 }
 
-export type PaymentView = "confirmed" | "review" | "not_paid" | "checking";
+export type PaymentView = "confirmed" | "review" | "not_paid" | "checking" | "unverified";
 
 /**
  * Vad tacksidan visar. En bokning som kräver betalning visas aldrig som bekräftad
@@ -58,11 +58,12 @@ export function confirmationView(args: {
   if (sessionId) {
     if (paymentStatus === "confirmed") return "confirmed";
     if (paymentStatus === "review") return "review";
-    if (paymentStatus === "not_paid" || paymentStatus === "unknown") return "not_paid";
+    if (paymentStatus === "not_paid") return "not_paid";
+    if (paymentStatus === "unknown") return "unverified";
     return "checking";
   }
   if (!details) return "missing";
-  return details.requiresPayment ? "not_paid" : "free_confirmed";
+  return details.requiresPayment ? "unverified" : "free_confirmed";
 }
 
 export function readConfirmation(): StoredConfirmation | null {

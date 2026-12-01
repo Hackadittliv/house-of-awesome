@@ -57,9 +57,9 @@ export const bookingCopy = {
   paidConfirmedTitle: "Tack, din bokning är betald och bekräftad",
   waitingForPayment: "Vi kontrollerar betalningen. Det brukar ta några sekunder.",
   paymentNotConfirmed:
-    "Vi har inte fått bekräftelse på betalningen än. Du får ett mejl så snart den är klar. Hör av dig om inget kommer inom en timme.",
+    "Vi kan inte bekräfta bokningen ännu. Om pengar har dragits, kontakta oss innan du bokar eller betalar igen.",
   paymentReviewTitle: "Tack, vi har tagit emot din betalning",
-  paymentReviewLead: "Vi bekräftar tiden manuellt och hör av oss via e-post inom 24 timmar.",
+  paymentReviewLead: "Din tid behöver kontrolleras. Kontakta oss så hjälper vi dig med bokningen. Du behöver inte betala igen.",
   paymentNotCompletedTitle: "Betalningen genomfördes inte",
   paymentNotCompletedLead: "Vi har ingen genomförd betalning för den här tiden, så den är inte bokad. Välj en tid igen när det passar dig.",
   chooseNewTime: "Välj en ny tid",
