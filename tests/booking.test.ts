@@ -12,7 +12,6 @@ import { formatDuration, getBookableServices, getInquiryServices } from "@/lib/c
 import { longevity } from "@/lib/longevity-content";
 import { bookingUrl, inquiryUrl, liaBookingUrl } from "@/lib/links";
 import { REBECCA } from "@/lib/rebecca";
-import { SANDRA } from "@/lib/sandra";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: () => undefined }),
@@ -91,9 +90,8 @@ function mutedLine(anchor: string): string | undefined {
 }
 
 describe("underrad för tid och pris", () => {
-  it("sammanfattar Rebecca och Sandra utan att hitta på ett pris", () => {
+  it("sammanfattar tidsalternativen och visar pris när det finns", () => {
     expect(optionDetail(REBECCA.options)).toBe("45, 60 eller 90 minuter · från 650 kr");
-    expect(optionDetail(SANDRA.options)).toBe("30 eller 50 minuter · från 550 kr");
     expect(optionDetail([{ label: "30 min", price: "550 kr" }])).toBe("30 minuter · 550 kr");
     expect(optionDetail([
       { label: "30 min", price: "550 kr" },
@@ -104,7 +102,7 @@ describe("underrad för tid och pris", () => {
       { label: "40 minuter", price: "150 €" },
     ])).toBe("20 eller 40 minuter");
     expect(optionDetail([])).toBeNull();
-    expect(findCopyViolations("45, 60 eller 90 minuter · från 650 kr\n30 eller 50 minuter · från 550 kr")).toEqual([]);
+    expect(findCopyViolations(optionDetail(REBECCA.options)!)).toEqual([]);
   });
 
   it("tar Annes tid och pris från den publicerade rubriken", () => {
@@ -124,22 +122,16 @@ describe("personförfrågningar på /boka", () => {
       detail: "45, 60 eller 90 minuter · från 650 kr",
     },
     {
-      name: `Massage hos ${SANDRA.name}`,
-      href: "/boka/forfragan/sandra",
-      detail: "30 eller 50 minuter · från 550 kr",
-    },
-    {
       name: "Rådgivning hos Anne Wevers",
       href: "/boka/forfragan?tjanst=anne-wevers",
       detail: "20 minuter · 95 €",
     },
   ];
 
-  it("listar Rebecca, Sandra och Anne under förfrågan, efter katalogtjänsterna", () => {
+  it("listar Rebecca och Anne under förfrågan, efter katalogtjänsterna", () => {
     bookingConfig.enabled = true;
     expect(REBECCA.requestPath).toBe(people[0].href);
-    expect(SANDRA.requestPath).toBe(people[1].href);
-    expect(ANNE_BOOKING_URL).toBe(people[2].href);
+    expect(ANNE_BOOKING_URL).toBe(people[1].href);
 
     const html = renderToStaticMarkup(createElement(BookingIndexPage));
     const requestStart = html.indexOf('id="request"');

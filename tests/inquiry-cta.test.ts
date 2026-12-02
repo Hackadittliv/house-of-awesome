@@ -16,11 +16,11 @@ import ServicePage from "@/app/tjanster/[slug]/page";
 import { RequestPage } from "@/components/booking/RequestPage";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ConsentProvider } from "@/components/consent/ConsentProvider";
+import * as bookingApi from "@/lib/booking/api";
 import { bookingCopy } from "@/lib/booking/copy";
 import { getServices } from "@/lib/content";
 import { extraInquiryLabels, requestServiceNames } from "@/lib/inquiry-services";
 import { REBECCA } from "@/lib/rebecca";
-import { SANDRA } from "@/lib/sandra";
 
 const config = vi.hoisted(() => ({ enabled: true }));
 
@@ -79,7 +79,6 @@ describe("förfrågningsknappar går till formuläret", () => {
     expect(hrefsFor(html, "Boka vägledning")).toEqual(["/boka/forfragan?tjanst=funktionsmedicin"]);
     expect(hrefsFor(html, "Boka samtal")).toEqual(["/boka/forsta-halsosamtal"]);
     expect(hrefsFor(html, "Skicka förfrågan till Rebecca")).toEqual([REBECCA.requestPath]);
-    expect(hrefsFor(html, "Skicka förfrågan om massage hos Sandra")).toEqual([SANDRA.requestPath]);
   });
 
   it("gör tjänstesidans förfrågan till formuläret och låter bokningsbara tjänster bokas direkt", async () => {
@@ -124,6 +123,7 @@ describe("formuläret visar vad förfrågan gäller", () => {
     });
     root = undefined;
     document.body.replaceChildren();
+    vi.restoreAllMocks();
   });
 
   async function shownService(search: string) {
@@ -143,7 +143,6 @@ describe("formuläret visar vad förfrågan gäller", () => {
     ["?tjanst=behandlingsrum", "Hyra behandlingsrum"],
     ["?tjanst=anne-wevers", "Rådgivning hos Anne Wevers"],
     ["?tjanst=healing-emht", REBECCA.service],
-    ["?tjanst=massage-sandra", `${SANDRA.service} hos ${SANDRA.name}`],
     ["?tjanst=funktionsmedicin", "Funktionsmedicin"],
     ["?tjanst=awesome-protocol", "The Awesome Protocol"],
   ])("%s visas som %s", async (search, name) => {
@@ -154,6 +153,18 @@ describe("formuläret visar vad förfrågan gäller", () => {
     const text = await shownService("?tjanst=finns-inte");
     expect(text).not.toContain(`${bookingCopy.requestService}:`);
     expect(text).toContain(bookingCopy.sendRequest);
+  });
+
+  it("skickar en allmän förfrågan från en gammal länk till den borttagna massagetjänsten", async () => {
+    const send = vi.spyOn(bookingApi, "requestConsultation").mockResolvedValue({ ok: true });
+    const text = await shownService("?tjanst=massage-sandra");
+    expect(text).not.toContain(`${bookingCopy.requestService}:`);
+    const form = document.querySelector("form")!;
+    await act(async () => {
+      form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    });
+    expect(send).toHaveBeenCalledOnce();
+    expect(send).toHaveBeenCalledWith(expect.objectContaining({ sourceSlug: "hoa", message: "", route: undefined }));
   });
 
   it("låter katalognamn gälla och följer språkreglerna", () => {
@@ -168,7 +179,6 @@ describe("mailto blir kvar bara för kontakt som inte är en förfrågan", () =>
   const allowed = [
     "src/app/besok/page.tsx",
     "src/app/boka/forfragan/rebecca/page.tsx",
-    "src/app/boka/forfragan/sandra/page.tsx",
     "src/app/faq/page.tsx",
     "src/app/integritetspolicy/page.tsx",
     "src/app/kontakt/page.tsx",
