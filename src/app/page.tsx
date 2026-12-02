@@ -10,7 +10,6 @@ import { getFaqItems, getService, site } from "@/lib/content";
 import { bookingUrl, founderConversationUrl } from "@/lib/links";
 import { founders, PORTRAITS } from "@/lib/people";
 import { REBECCA } from "@/lib/rebecca";
-import { SANDRA } from "@/lib/sandra";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = {
@@ -248,12 +247,9 @@ export default function HomePage() {
 
       <section aria-labelledby="forfragan" className="px-4 py-14 text-center md:py-20">
         <div className="mx-auto max-w-2xl space-y-4">
-          <h2 id="forfragan" className="text-2xl text-hoa-ink">Healing och massage efter förfrågan</h2>
-          <p className="text-hoa-ink-muted">Healing hos Rebecca och massage hos Sandra Bengts bokas efter förfrågan.</p>
-          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <CtaLink href={REBECCA.requestPath} variant="secondary">Förfrågan till Rebecca</CtaLink>
-            <CtaLink href={SANDRA.requestPath} variant="secondary">Förfrågan om massage hos Sandra Bengts</CtaLink>
-          </div>
+          <h2 id="forfragan" className="text-2xl text-hoa-ink">Healing hos Rebecca Gustafsson</h2>
+          <p className="text-hoa-ink-muted">Du kan boka healing på plats i huset eller på distans genom att skicka en förfrågan.</p>
+          <CtaLink href={REBECCA.requestPath} variant="secondary">Förfrågan till Rebecca</CtaLink>
         </div>
       </section>
 

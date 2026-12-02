@@ -11,7 +11,6 @@ import { optionDetail } from "@/lib/booking/offer-line";
 import { formatDuration, getBookableServices, getInquiryServices } from "@/lib/content";
 import { longevity } from "@/lib/longevity-content";
 import { REBECCA } from "@/lib/rebecca";
-import { SANDRA } from "@/lib/sandra";
 import { pageMetadata } from "@/lib/seo";
 import type { Service } from "@/lib/types";
 
@@ -37,12 +36,6 @@ const personRequests = [
     name: `${REBECCA.service} hos ${REBECCA.name}`,
     href: REBECCA.requestPath,
     detail: optionDetail(REBECCA.options),
-  },
-  {
-    id: "sandra",
-    name: `Massage hos ${SANDRA.name}`,
-    href: SANDRA.requestPath,
-    detail: optionDetail(SANDRA.options),
   },
   {
     id: "anne",
