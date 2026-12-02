@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 
+import ProtocolPage from "@/app/awesome-protocol/page";
 import FaqPage from "@/app/faq/page";
 import TreatmentPage from "@/app/longevity-behandlingar/page";
 import { formatDuration, getService } from "@/lib/content";
@@ -26,6 +27,17 @@ it("visar katalogens tider, priser och båda länkarna vid rätt behandling", ()
     const destinations = Array.from(card.querySelectorAll("a"), link => link.getAttribute("href"));
     expect(destinations).toContain(`/tjanster/${slug}`);
     expect(destinations).toContain(bookingUrl(slug, placement));
+  }
+});
+
+it("visar styckpris och klippkortspris för rätt behandling på protokollsidan", () => {
+  const page = document.createElement("main");
+  page.innerHTML = renderToStaticMarkup(createElement(ProtocolPage));
+  const rows = Array.from(page.querySelectorAll("article dl > div"));
+  for (const slug of ["ewot-15", "redlight-20"]) {
+    const service = getService(slug)!;
+    const row = rows.find(item => item.querySelector("dt")?.textContent === `${service.shortName}, ${formatDuration(service)}`);
+    expect(row?.querySelector("dd")?.textContent).toBe(service.priceLabel);
   }
 });
 

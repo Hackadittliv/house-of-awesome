@@ -1,5 +1,6 @@
 import { CtaLink } from "@/components/CtaLink";
 import { Card, Grid, Hero, Section, Steps } from "@/components/v2/ui";
+import { formatDuration, getService } from "@/lib/content";
 import { bookingUrl } from "@/lib/links";
 import { pageMetadata } from "@/lib/seo";
 
@@ -28,7 +29,16 @@ export default function Page() {
           <Card title="För vem" text="Dig som vill få ut mest av lite tid, oavsett ålder eller träningsvana." />
           <Card title="Hur ofta" text="En till två gånger i veckan räcker långt." />
           <Card title="Första gången" text="Vi går igenom allt med dig och mäter din startpunkt med InBody." />
-          <Card title="Enskilt pass" text="EWOT 495 kr + rödljus 250 kr." />
+          <Card title="Priser för separata pass">
+            <dl className="space-y-3 text-sm leading-relaxed text-hoa-ink/80">
+              {["ewot-15", "redlight-20"].map(getService).map(service => service && (
+                <div key={service.slug}>
+                  <dt className="font-semibold">{[service.shortName, formatDuration(service)].filter(Boolean).join(", ")}</dt>
+                  <dd>{service.priceLabel ?? "Enligt förfrågan"}</dd>
+                </div>
+              ))}
+            </dl>
+          </Card>
         </Grid>
       </Section>
     </>
