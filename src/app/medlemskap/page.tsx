@@ -1,6 +1,6 @@
 import { CtaLink } from "@/components/CtaLink";
 import { Bullets, Card, Grid, Hero, Section } from "@/components/v2/ui";
-import { formatSek, getMemberships, site } from "@/lib/content";
+import { formatSek, getMemberships, memberPassPrices, site } from "@/lib/content";
 import { bookingUrl, membershipUrl } from "@/lib/links";
 import { pageMetadata } from "@/lib/seo";
 
@@ -11,9 +11,9 @@ export const metadata = pageMetadata({
 });
 
 const memberPrices = [
-  ["EWOT", "333 kr per pass"],
-  ["Rödljus/PEMF", "155 kr per pass"],
-  ["Celloxy IHHT", "555 kr per pass"],
+  ["EWOT", `${formatSek(memberPassPrices.ewot)} per pass`],
+  ["Rödljus/PEMF", `${formatSek(memberPassPrices.redlight)} per pass`],
+  ["Celloxy IHHT", `${formatSek(memberPassPrices.celloxy)} per pass`],
   ["Celloxy IHHT, 10 pass", "4 444 kr, giltigt i 6 månader från köp"],
   ["Grundintroduktion", "Kostnadsfri"],
   ["Celloxy-körkort", "999 kr inklusive en behandling med terapeut"],

@@ -17,6 +17,9 @@ import type {
 export const site = siteData as SiteConfig;
 export const servicesSnapshot = snapshotData as ServicesSnapshot;
 
+// Medlemspriser för pass som bokas på egen hand när medlemskalendern öppnar.
+export const memberPassPrices = { celloxy: 555, redlight: 155, ewot: 333 } as const;
+
 const serviceCopy = servicesCopyData as ServiceCopy[];
 
 export const categoryLabels: Record<ServiceCopy["category"], string> = {
@@ -82,7 +85,14 @@ export function getMemberships(): Membership[] {
 }
 
 export function getFaqItems(): FaqItem[] {
-  return faqData as FaqItem[];
+  const example = getService("redlight-20");
+  return faqData.map((item) => {
+    if (item.id !== "priser" || !example?.bookable || !example.durationMinutes || !example.priceLabel) return item;
+    return {
+      ...item,
+      answer: `Ett bemannat pass med rödljus på ${formatDuration(example)} kostar ${example.priceLabel}. ${item.answer}`,
+    };
+  });
 }
 
 export function formatAddress(): string {

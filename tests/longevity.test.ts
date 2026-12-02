@@ -239,6 +239,8 @@ describe.each([false, true])("publicering = %s", (published) => {
     const pagePaths = pages.map(({ content }) => content.path);
     expect(entries.filter((entry) => !pagePaths.includes(new URL(entry.url).pathname))).toEqual(getSitemap(false));
     expect(paths).toContain("/tjanster/forsta-halsosamtal");
+    expect(paths).toContain("/besok");
+    expect(paths).not.toContain("/kontakt");
   });
 
   it("tar bort robotsbegränsningarna endast vid publicering", () => {
