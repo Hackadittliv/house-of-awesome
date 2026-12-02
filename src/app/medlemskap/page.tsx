@@ -1,6 +1,6 @@
 import { CtaLink } from "@/components/CtaLink";
 import { Bullets, Card, Grid, Hero, Section } from "@/components/v2/ui";
-import { formatSek, getMemberships } from "@/lib/content";
+import { formatSek, getMemberships, site } from "@/lib/content";
 import { bookingUrl, membershipUrl } from "@/lib/links";
 import { pageMetadata } from "@/lib/seo";
 
@@ -25,6 +25,7 @@ export default function Page() {
       <Hero eyebrow="House of Awesome i Stora Höga" title="Medlemskap i huset" lead="Vi förbereder två medlemskap för dig som vill boka utrustning på egen hand i Stora Höga. Hos Life Is Awesome kan du redan nu anmäla intresse, kostnadsfritt och utan bindning.">
         <CtaLink href="#medlemskap">Jämför medlemskapen</CtaLink>
         <CtaLink href="#medlemspriser" variant="secondary">Se medlemspriser</CtaLink>
+        <CtaLink href={new URL("/auth?next=%2Fmedlem", site.operator.url).href} variant="secondary">Logga in som medlem</CtaLink>
       </Hero>
       <Section id="medlemskap" title="Vilket medlemskap är du intresserad av?" lead="Försäljningen har ännu inte öppnat. När du senare tecknar ett medlemskap gäller sex månaders bindningstid och automatisk månadsbetalning. Alla priser inkluderar 25 % moms." band>
         <Grid cols={2}>
