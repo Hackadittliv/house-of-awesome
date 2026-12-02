@@ -35,6 +35,8 @@ it.each([
       expect(url.searchParams.get("utm_source")).toBe("houseofawesome");
       expect(url.searchParams.has("email")).toBe(false);
     }
+    const login = Array.from(container.querySelectorAll("a")).find(link => link.textContent === "Logga in som medlem");
+    expect(login?.href).toBe("https://lifeisawesome.se/auth?next=%2Fmedlem");
     const terms = container.textContent ?? "";
     for (const phrase of ["Försäljningen har ännu inte öppnat", "kostnadsfritt och utan bindning", "111 kr/mån", "1 444 kr/mån", "sex månaders bindningstid", "25 % moms", "999 kr", "4 444 kr", "155 kr", "333 kr", "555 kr", "24 timmar", "Celloxy ingår inte", "ingen separat bokning"]) {
       expect(terms).toContain(phrase);
