@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Medlemskap i House of Awesome",
-  description: "Jämför Medlemskap för 111 kr och All inclusive för 1 444 kr per månad i Stora Höga. Båda har sex månaders bindningstid och en kostnadsfri grundintroduktion.",
+  description: "Anmäl intresse för Medlemskap för 111 kr eller All inclusive för 1 444 kr per månad i Stora Höga. Anmälan är kostnadsfri och utan bindning.",
   path: "/medlemskap",
 });
 
@@ -22,22 +22,22 @@ const memberPrices = [
 export default function Page() {
   return (
     <>
-      <Hero eyebrow="House of Awesome i Stora Höga" title="Medlemskap i huset" lead="Boka utrustning dygnet runt efter din introduktion. Välj mellan att betala per pass och att låta EWOT och rödljus/PEMF ingå.">
+      <Hero eyebrow="House of Awesome i Stora Höga" title="Medlemskap i huset" lead="Vi förbereder två medlemskap för dig som vill boka utrustning på egen hand i Stora Höga. Hos Life Is Awesome kan du redan nu anmäla intresse, kostnadsfritt och utan bindning.">
         <CtaLink href="#medlemskap">Jämför medlemskapen</CtaLink>
         <CtaLink href="#medlemspriser" variant="secondary">Se medlemspriser</CtaLink>
       </Hero>
-      <Section id="medlemskap" title="Välj medlemskap" lead="Båda har sex månaders bindningstid och betalas automatiskt varje månad. Alla priser inkluderar 25 % moms." band>
+      <Section id="medlemskap" title="Vilket medlemskap är du intresserad av?" lead="Försäljningen har ännu inte öppnat. När du senare tecknar ett medlemskap gäller sex månaders bindningstid och automatisk månadsbetalning. Alla priser inkluderar 25 % moms." band>
         <Grid cols={2}>
           {getMemberships().map((plan) => (
             <Card key={plan.priceId} title={plan.name} price={`${formatSek(plan.pricePerMonth)}/mån`} text={plan.tagline} featured={plan.featured}>
               <Bullets items={plan.items} />
-              <CtaLink href={membershipUrl(plan.priceId, "membership_page")} size="sm" className="mt-auto w-fit">{plan.name} hos Life Is Awesome</CtaLink>
+              <CtaLink href={membershipUrl(plan.priceId, "membership_page")} size="sm" className="mt-auto w-fit">Anmäl intresse för {plan.name}</CtaLink>
             </Card>
           ))}
         </Grid>
       </Section>
-      <Section id="medlemspriser" title="Vad kostar ett pass?" lead="Dessa priser gäller för medlemmar. I All inclusive ingår EWOT upp till veckotaket och rödljus/PEMF utan tak.">
-        <p className="mx-auto mb-6 max-w-3xl">För egen bokning i medlemskalendern gäller priserna nedan eller passen som ingår i All inclusive. Om rabatten saknas när du bokar en bemannad tjänst eller får en offert, be oss bekräfta ditt pris före betalning.</p>
+      <Section id="medlemspriser" title="Vad kostar ett pass när medlemskapen öppnar?" lead="Med grundmedlemskapet betalar du per pass. Med All inclusive ingår två pass med EWOT per kalendervecka och obegränsat antal pass med rödljus/PEMF.">
+        <p className="mx-auto mb-6 max-w-3xl">Medlemspriserna gäller pass du bokar själv. För en behandling med terapeut ser du det ordinarie priset i bokningen.</p>
         <dl className="mx-auto max-w-3xl divide-y divide-hoa-line">
           {memberPrices.map(([name, price]) => (
             <div key={name} className="grid gap-1 py-4 sm:grid-cols-2 sm:gap-6">
@@ -47,9 +47,9 @@ export default function Page() {
           ))}
         </dl>
       </Section>
-      <Section title="Innan du bokar själv" band>
+      <Section title="Så fungerar det när medlemskapen öppnar" band>
         <Grid cols={2}>
-          <Card title="Introduktion och digital nyckel" text="Personalen visar hur utrustningen fungerar och godkänner din kostnadsfria grundintroduktion. När medlemskapet är betalt och introduktionen är godkänd kan din digitala nyckel aktiveras för tillträde dygnet runt. Vid avslutat eller obetalt medlemskap spärras nyckeln och medlemskalendern." />
+          <Card title="Introduktion och digital nyckel" text="Personalen visar hur utrustningen fungerar och godkänner din kostnadsfria grundintroduktion. För att få tillträde dygnet runt behöver du ett betalt medlemskap, godkänd introduktion och en aktiverad nyckel." />
           <Card title="Celloxy på egen hand" text="Ditt första Celloxy-pass görs med terapeut. När terapeuten godkänt ditt Celloxy-körkort kan du boka enstaka pass och köpa 10-kort i medlemsportalen. Celloxy ingår inte i All inclusive." />
           <Card id="gymmet" title="Kettlebellrummet" text="När du bokar utrustning får du också använda kettlebellrummet under din bokade tid. Rummet rymmer fyra personer samtidigt och har ingen separat bokning." />
           <Card title="Om du behöver avboka" text="Avboka senast 24 timmar före passet för att få tillbaka betalningen, klippet eller platsen i veckokvoten. Vid senare avbokning eller uteblivet besök förbrukas passet." />

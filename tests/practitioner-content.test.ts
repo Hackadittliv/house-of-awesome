@@ -1,4 +1,3 @@
-import { existsSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -7,77 +6,62 @@ import TreatmentsPage from "@/app/behandlingar-och-samtal/page";
 import HomePage from "@/app/page";
 import { GET } from "@/app/llms.txt/route";
 import { offerGroup } from "@/lib/nav";
-import { PORTRAITS } from "@/lib/people";
 import { REBECCA } from "@/lib/rebecca";
-import { SANDRA } from "@/lib/sandra";
 import { businessJsonLd } from "@/lib/seo";
 import { findCopyViolations } from "../scripts/copy-rules.mjs";
 
-describe("healing och massage efter förfrågan", () => {
-  it("visar aktuella priser från personernas data i kort och presentation", () => {
+describe("healing efter förfrågan", () => {
+  it("visar Rebeccas aktuella priser i kort och presentation", () => {
     const html = renderToStaticMarkup(createElement(TreatmentsPage));
-    for (const person of [REBECCA, SANDRA]) {
-      for (const option of person.options) {
-        expect(html.split(`>${option.price}<`).length - 1).toBeGreaterThanOrEqual(2);
-        expect(html.split(option.label).length - 1).toBeGreaterThanOrEqual(2);
-      }
-      expect(html).toContain(`href="${person.requestPath.replaceAll("&", "&amp;")}"`);
+    for (const option of REBECCA.options) {
+      expect(html.split(`>${option.price}<`).length - 1).toBeGreaterThanOrEqual(2);
+      expect(html.split(option.label).length - 1).toBeGreaterThanOrEqual(2);
     }
-    expect(html).not.toMatch(/950 kr|750 kr|75 min|Sandra Kåwert|Lisa Dalwér|manuella-behandlingar/);
+    expect(html).toContain(`href="${REBECCA.requestPath}"`);
+    expect(html).not.toMatch(/950 kr|750 kr|75 min|sandra|svensk klassisk massage|Lisa Dalwér|manuella-behandlingar/i);
     expect(html).toContain("1 500 kr");
-    expect(html).toContain(SANDRA.intro);
-    expect(html).toContain(SANDRA.description.replaceAll('"', "&quot;"));
-    expect(html).toContain('alt="Sandra Bengts, friskvårdsmassör"');
-    expect(existsSync(`public${PORTRAITS.sandra.src}`)).toBe(true);
   });
 
-  it("länkar till Sandra från menyn och till båda formulären från startsidan", () => {
-    expect(offerGroup.items.flatMap((item) => item.sections ?? [])).toContainEqual({
-      href: "/behandlingar-och-samtal#massage", label: "Massage hos Sandra Bengts",
+  it("länkar till healing från menyn och till Rebeccas formulär från startsidan", () => {
+    const sections = offerGroup.items.flatMap((item) => item.sections ?? []);
+    expect(sections).toContainEqual({
+      href: "/behandlingar-och-samtal#healing", label: "Healing",
     });
+    expect(sections.map((section) => section.href)).not.toContain("/behandlingar-och-samtal#massage");
     const html = renderToStaticMarkup(createElement(HomePage));
-    expect(html).toContain("Healing hos Rebecca och massage hos Sandra Bengts bokas efter förfrågan.");
-    expect(html).toContain(`href="${REBECCA.requestPath.replaceAll("&", "&amp;")}"`);
-    expect(html).toContain(`href="${SANDRA.requestPath}"`);
-    expect(html).toMatch(/href="\/boka\/forfragan\/sandra"[^>]*>Förfrågan om massage hos Sandra Bengts<\/a>/);
+    expect(html).not.toMatch(/sandra/i);
     const inquiry = [...html.matchAll(/<section\b[^>]*>[\s\S]*?<\/section>/g)]
       .map((match) => match[0])
       .find((section) => section.includes('aria-labelledby="forfragan"'))!;
-    expect(inquiry).toContain(`href="${REBECCA.requestPath.replaceAll("&", "&amp;")}"`);
-    expect(inquiry).toContain(`href="${SANDRA.requestPath}"`);
+    expect(inquiry).toContain(`href="${REBECCA.requestPath}"`);
   });
 
-  it("publicerar alla fem alternativ under förfrågningar i llms.txt", async () => {
+  it("publicerar healingalternativen under förfrågningar i llms.txt", async () => {
     const text = await GET().text();
     const inquiry = text.split("## Tjänster efter förfrågan")[1].split("## Medlemskap")[0];
-    for (const person of [REBECCA, SANDRA]) {
-      expect(inquiry).toContain(person.name);
-      expect(inquiry).toContain(person.requestPath);
-      for (const option of person.options) expect(inquiry).toContain(`${option.label}, ${option.price}`);
-    }
-    expect(inquiry).toContain(SANDRA.location);
+    expect(inquiry).toContain(REBECCA.name);
+    expect(inquiry).toContain(REBECCA.requestPath);
+    for (const option of REBECCA.options) expect(inquiry).toContain(`${option.label}, ${option.price}`);
     expect(inquiry).not.toMatch(/950 kr|750 kr|75 min/);
+    expect(text).not.toMatch(/sandra/i);
   });
 
   it("publicerar korrekta SEK-priser och förfrågningslänkar i JSON-LD", () => {
     const catalog = businessJsonLd()["@graph"][0].hasOfferCatalog;
     const offers = catalog!.itemListElement.filter((offer) => "price" in offer);
-    expect(offers.map((offer) => offer.price)).toEqual([1050, 1550, 650, 550, 800]);
+    expect(offers.map((offer) => offer.price)).toEqual([1050, 1550, 650]);
     for (const offer of offers) {
       expect(offer).toMatchObject({
         priceCurrency: "SEK",
-        url: expect.stringMatching(/\/boka\/forfragan\/(rebecca|sandra)$/),
+        url: expect.stringMatching(/\/boka\/forfragan\/rebecca$/),
         itemOffered: { description: expect.stringContaining("Bokas efter förfrågan.") },
       });
       expect(offer.itemOffered).not.toHaveProperty("potentialAction");
     }
   });
 
-  it("följer språkreglerna i datamodulerna", () => {
-    for (const person of [REBECCA, SANDRA]) {
-      const copy = [person.intro, person.service, ...person.options.map((o) => `${o.label}, ${o.price}`)];
-      for (const text of copy) expect(findCopyViolations(text)).toEqual([]);
-    }
-    expect(findCopyViolations(SANDRA.description)).toEqual([]);
+  it("följer språkreglerna i presentationen av Rebecca", () => {
+    const copy = [REBECCA.intro, REBECCA.service, ...REBECCA.options.map((o) => `${o.label}, ${o.price}`)];
+    for (const text of copy) expect(findCopyViolations(text)).toEqual([]);
   });
 });

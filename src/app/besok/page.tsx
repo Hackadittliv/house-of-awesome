@@ -92,7 +92,7 @@ export default function BesokPage() {
               Boka
             </h2>
             <p className="mt-3 text-sm leading-6 text-hoa-ink-muted">
-              Du bokar bemannade tider i den ordinarie kalendern. Som medlem kan du boka godkända obemannade pass i medlemskalendern hos Life Is Awesome.
+              Du bokar bemannade tider i den ordinarie kalendern. För obemannade pass tar vi emot intresseanmälningar inför medlemsstarten.
               Osäker på vad som passar? Börja med ett kostnadsfritt kort samtal.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">

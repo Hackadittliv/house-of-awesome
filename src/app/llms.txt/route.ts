@@ -10,7 +10,6 @@ import {
 } from "@/lib/content";
 import { bookingUrl } from "@/lib/links";
 import { REBECCA } from "@/lib/rebecca";
-import { SANDRA } from "@/lib/sandra";
 import { absoluteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -27,9 +26,7 @@ export function GET() {
     .map((service) => `- [${service.name}](${absoluteUrl(`/tjanster/${service.slug}`)}): ${service.lead}`)
     .join("\n");
 
-  const practitionerInquiries = [REBECCA, SANDRA]
-    .map((person) => `- [${person.service} hos ${person.name}](${absoluteUrl(person.requestPath)}): ${person.options.map((o) => `${o.label}, ${o.price}`).join(". ")}. Bokas efter förfrågan.${person === SANDRA ? ` ${SANDRA.location}` : ""}`)
-    .join("\n");
+  const healingOptions = REBECCA.options.map((option) => `${option.label}, ${option.price}`).join(". ");
 
   const memberships = getMemberships()
     .map((plan) => `- ${plan.name}: ${formatSek(plan.pricePerMonth)} per månad. ${plan.items.join(", ")}.`)
@@ -39,7 +36,7 @@ export function GET() {
 
 > ${site.description}
 
-${site.name} är ett hus för träning, återhämtning och longevity på ${formatAddress()}, i Stenungsunds kommun. Huset drivs av ${site.operator.legalName} (org.nr ${site.operator.orgNr}), som också driver ${site.operator.url}. Tidigare namn: ${site.formerName}. Bokning och betalning sker via Life Is Awesome. Den ordinarie kalendern gäller bemannade tider. Medlemskalendern gäller godkända obemannade pass.
+${site.name} är ett hus för träning, återhämtning och longevity på ${formatAddress()}, i Stenungsunds kommun. Huset drivs av ${site.operator.legalName} (org.nr ${site.operator.orgNr}), som också driver ${site.operator.url}. Tidigare namn: ${site.formerName}. Bokning och betalning sker via Life Is Awesome. Den ordinarie kalendern gäller bemannade tider. Medlemskalendern för obemannade pass öppnar senare.
 
 ## Kontakt
 
@@ -56,9 +53,11 @@ ${bookable}
 
 ${inquiry}
 
-${practitionerInquiries}
+- [${REBECCA.service} hos ${REBECCA.name}](${absoluteUrl(REBECCA.requestPath)}): ${healingOptions}. Bokas efter förfrågan.
 
 ## Medlemskap (6 månaders bindningstid, automatisk månadsbetalning inklusive 25 % moms)
+
+Försäljningen har ännu inte öppnat. Du kan göra en kostnadsfri intresseanmälan via ${absoluteUrl("/medlemskap")}.
 
 ${memberships}
 

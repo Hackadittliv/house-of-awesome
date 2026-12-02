@@ -2,7 +2,7 @@
   {
     "id": "vad-ar-hoa",
     "question": "Vad är House of Awesome?",
-    "answer": "House of Awesome är vårt hus i Stora Höga för träning, återhämtning och longevity. Här finns tryckkammare, Celloxy IHHT, EWOT, rödljus, ett kettlebellrum som ingår när medlemmar bokar utrustning och personlig coachning."
+    "answer": "House of Awesome är vårt hus i Stora Höga för träning, återhämtning och longevity. Här finns tryckkammare, Celloxy IHHT, EWOT, rödljus, ett kettlebellrum och personlig coachning."
   },
   {
     "id": "vem-driver",
@@ -17,17 +17,17 @@
   {
     "id": "hur-bokar-jag",
     "question": "Hur bokar jag en tid?",
-    "answer": "Välj en tjänst och tryck på Boka för att se bemannade tider i den ordinarie kalendern. Som medlem bokar du obemannade pass genom att logga in hos Life Is Awesome. Där ser du vilka tider som finns och vilken introduktion du behöver."
+    "answer": "Välj en tjänst och tryck på Boka för att se bemannade tider i den ordinarie kalendern. Vi samlar också in intresseanmälningar inför öppningen av medlemskalendern för obemannade pass."
   },
   {
     "id": "priser",
     "question": "Vad kostar det?",
-    "answer": "Aktuellt pris står vid varje tjänst och i bokningen. Klippkort ger ett lägre pris per gång. Medlemskap kostar 111 kr per månad och All inclusive kostar 1 444 kr per månad. Båda har sex månaders bindningstid."
+    "answer": "Aktuellt pris står vid varje tjänst och i bokningen. Klippkort ger ett lägre pris per gång. De kommande medlemskapen kostar 111 kr per månad för Medlemskap och 1 444 kr per månad för All inclusive. En intresseanmälan är kostnadsfri. Vid köp gäller sex månaders bindningstid."
   },
   {
     "id": "medlemskap",
     "question": "Hur fungerar medlemskapen?",
-    "answer": "Medlemskap ger medlemspriser och en digital nyckel som kan aktiveras efter registrerad betalning och godkänd grundintroduktion. All inclusive omfattar dessutom två EWOT-pass per kalendervecka och obegränsat rödljus/PEMF. Kettlebellrummet ingår när du bokar utrustning. Celloxy kräver ett eget körkort och betalas separat."
+    "answer": "Du kan anmäla intresse hos Life Is Awesome. Försäljningen har ännu inte öppnat. När den öppnar ger Medlemskap medlemspriser och möjlighet till en digital nyckel efter registrerad betalning och godkänd grundintroduktion. All inclusive omfattar dessutom två EWOT-pass per kalendervecka och obegränsat rödljus/PEMF. Kettlebellrummet ingår när du bokar utrustning. Celloxy kräver ett eget körkort och betalas separat."
   },
   {
     "id": "halsodeklaration",

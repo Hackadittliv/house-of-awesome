@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "24/7-klinik",
-  description: "Obemannad longevity-klinik med rödljus, Scalar-fält och bokning i mobilen.",
+  description: "Läs om våra planer för obemannade kliniker med rödljus och Zazen Scalar.",
   path: "/klinik-24-7",
 });
 

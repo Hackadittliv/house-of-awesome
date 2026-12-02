@@ -27,6 +27,7 @@ it.each([
     expect(links).toHaveLength(2);
     expect(links.map(link => new URL(link.href).searchParams.get("plan")))
       .toEqual(["hoa_247_member_monthly", "hoa_247_all_inclusive_monthly"]);
+    expect(links.map(link => link.textContent)).toEqual(["Anmäl intresse för Medlemskap", "Anmäl intresse för All inclusive"]);
     for (const link of links) {
       const url = new URL(link.href);
       expect(url.origin + url.pathname).toBe("https://lifeisawesome.se/medlem");
@@ -35,7 +36,7 @@ it.each([
       expect(url.searchParams.has("email")).toBe(false);
     }
     const terms = container.textContent ?? "";
-    for (const phrase of ["111 kr/mån", "1 444 kr/mån", "sex månaders bindningstid", "25 % moms", "999 kr", "4 444 kr", "155 kr", "333 kr", "555 kr", "24 timmar", "Celloxy ingår inte", "ingen separat bokning"]) {
+    for (const phrase of ["Försäljningen har ännu inte öppnat", "kostnadsfritt och utan bindning", "111 kr/mån", "1 444 kr/mån", "sex månaders bindningstid", "25 % moms", "999 kr", "4 444 kr", "155 kr", "333 kr", "555 kr", "24 timmar", "Celloxy ingår inte", "ingen separat bokning"]) {
       expect(terms).toContain(phrase);
     }
     expect(container.querySelector("form")).toBeNull();
@@ -46,6 +47,7 @@ it.each([
 
 it("publicerar samma medlemskap och bindningstid i sajtens textkatalog", async () => {
   const catalog = (await getLlms().text()).split("## Medlemskap")[1].split("## Sidor")[0];
+  expect(catalog).toContain("Försäljningen har ännu inte öppnat");
   expect(catalog).toContain("6 månaders bindningstid");
   expect(catalog).toContain("Medlemskap: 111 kr");
   expect(catalog).toContain("All inclusive: 1 444 kr");
