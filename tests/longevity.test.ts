@@ -11,6 +11,7 @@ import { GET as getPortrait } from "@/app/portratt/anne-wevers/route";
 import sitemap from "@/app/sitemap";
 import { Disclaimer } from "@/components/Disclaimer";
 import { getService, HEALTH_DISCLAIMER, servicesSnapshot } from "@/lib/content";
+import * as catalog from "@/lib/content";
 import { bookingUrl, SHORT_CALL_SLUG } from "@/lib/links";
 import { isLongevityBlocked, LONGEVITY_PUBLISHED, longevityRobots } from "@/lib/longevity";
 import { longevity } from "@/lib/longevity-content";
@@ -235,6 +236,24 @@ describe.each([false, true])("publicering = %s", (published) => {
   it("styr sitemap och bevarar övriga sidor och tjänster", () => {
     const entries = getSitemap(published);
     const paths = entries.map((entry) => new URL(entry.url).pathname);
+    expect(entries).toHaveLength(published ? 34 : 31);
+    expect(new Set(paths).size).toBe(entries.length);
+    for (const { url, lastModified } of entries) {
+      const path = new URL(url).pathname;
+      const date = String(lastModified);
+      expect(new Date(date).toISOString().slice(0, 10), path).toBe(date);
+      expect(date <= new Date().toISOString().slice(0, 10), path).toBe(true);
+    }
+    // a2ff91c gav sidorna en delningsbild. 27ee401 ändrade korten och analysens reservlänk.
+    for (const [path, earliest] of Object.entries({
+      "/zazen-scalar": "2026-10-31",
+      "/tjanster": "2026-11-21",
+      "/behovsanalys": "2026-11-21",
+    })) {
+      const entry = entries.find((item) => new URL(item.url).pathname === path);
+      expect(typeof entry?.lastModified, path).toBe("string");
+      expect(String(entry?.lastModified) >= earliest, path).toBe(true);
+    }
     for (const { content } of pages) expect(paths.includes(content.path)).toBe(published);
     const pagePaths = pages.map(({ content }) => content.path);
     expect(entries.filter((entry) => !pagePaths.includes(new URL(entry.url).pathname))).toEqual(getSitemap(false));
@@ -254,6 +273,23 @@ it("använder samma publiceringsflagga i faktisk meny, sidfot och sitemap", () =
   expect(offerGroup).toEqual(getOfferGroup(LONGEVITY_PUBLISHED));
   expect(aboutNav).toEqual(getAboutNav(LONGEVITY_PUBLISHED));
   expect(sitemap()).toEqual(getSitemap(LONGEVITY_PUBLISHED));
+});
+
+it("daterar eventsidan efter identitetsgrafen i rotlayouten", () => {
+  const event = getSitemap().find(({ url }) => new URL(url).pathname === "/event-och-lokaler");
+  expect(event).toBeDefined();
+  const date = String(event?.lastModified);
+  expect(Date.parse(date), `Eventsidans lastmod är ${date}`).toBeGreaterThanOrEqual(Date.parse("2026-12-03"));
+});
+
+it("kräver ett eget granskat datum för en ny tjänst", () => {
+  const services = catalog.getServices();
+  const spy = vi.spyOn(catalog, "getServices").mockReturnValue([...services, { ...services[0], slug: "ny-tjanst" }]);
+  try {
+    expect(() => getSitemap()).toThrow("Ändringsdatum saknas för /tjanster/ny-tjanst");
+  } finally {
+    spy.mockRestore();
+  }
 });
 
 it("visar legitimationsmeningen ordagrant som sista utbildningspunkt och inte i Annes ingress", () => {
