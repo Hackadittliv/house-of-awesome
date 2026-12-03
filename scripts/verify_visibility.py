@@ -16,6 +16,8 @@ from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
+from sitemap_evidence import sitemap_dates
+
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://houseofawesome.se"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
@@ -96,8 +98,7 @@ def verify_home(body):
 
 
 def verify_sitemap(body):
-    history = json.loads((ROOT / "content/sitemap-history.json").read_text())
-    expected = {ORIGIN + path: revision["date"] for path, revision in history.items()}
+    expected = {ORIGIN + path: day for path, day in sitemap_dates().items()}
     root = ElementTree.fromstring(body)
     require(root.tag == NS + "urlset" and len(root) == 34, "Webbplatskartan ska ha 34 poster")
     seen = {}
@@ -110,7 +111,9 @@ def verify_sitemap(body):
         day = date.fromisoformat(value)
         require(value == day.isoformat() and day <= date.today(), f"Ogiltigt ändringsdatum för {url}")
         seen[url] = value
-    require(seen == expected, "Sökvägar eller ändringsdatum skiljer sig från de granskade källorna")
+    require(seen.keys() == expected.keys(), "Webbplatskartans adresser skiljer sig från sidornas och katalogens adresser")
+    errors = [f"{url}: XML {seen[url]}, Git {day}" for url, day in expected.items() if seen[url] != day]
+    require(not errors, "Ändringsdatum skiljer sig från källhistoriken:\n" + "\n".join(errors))
 
 
 def stop(server):

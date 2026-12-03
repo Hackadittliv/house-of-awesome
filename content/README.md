@@ -10,6 +10,9 @@ Allt innehåll ligger som JSON här. Typerna finns i `src/lib/types.ts`.
 | `memberships.json` | Husets två medlemskap och respektive planval hos LIA | För hand |
 | `faq.json` | Vanliga frågor | För hand |
 | `longevity.json` | Anne Wevers, blodanalys och hälsostrategi för företag, typ `LongevityPageContent` | För hand |
+| `sitemap-history.json` | Senaste ändringsdatum per adress med hänvisning till källan | För hand vid ändring av sidans innehåll, länkar eller metadata |
+
+Efter `npm run build` granskar `python3 -B scripts/verify_visibility.py` första HTTP svaret och jämför webbplatskartans datum med sidornas källor i Git. Kör kontrollen i en klon med full historik. Vid ändrade källor för en sida behöver även kopplingen i `scripts/sitemap_evidence.py` granskas.
 
 ## Publicering av longevitysidorna
 
@@ -49,7 +52,7 @@ Före publicering ska följande vara klart:
 - Integritetspolicy och PUB-avtal klara.
 - Christians godkännande av publicering.
 - Vid godkänd publicering ändras `LONGEVITY_PUBLISHED` till `true` och det låsande testet i `tests/longevity.test.ts` ändras samtidigt. Testet heter "använder samma publiceringsflagga i faktisk meny, sidfot och sitemap" och kräver avsiktligt `false` fram till godkännandet.
-- `LONGEVITY_UPDATED` i `src/lib/sitemap.ts` sätts till publiceringsdagen.
+- Vid första publicering får de tre adresserna publiceringsdatum i `sitemap-history.json`. Därefter följer varje datum sidans ändringar.
 
 Ändringarna slår igenom efter nytt bygge i rätt Netlify-kontext och publicering av webbplatsen.
 
