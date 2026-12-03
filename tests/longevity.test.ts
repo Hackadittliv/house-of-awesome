@@ -275,6 +275,13 @@ it("använder samma publiceringsflagga i faktisk meny, sidfot och sitemap", () =
   expect(sitemap()).toEqual(getSitemap(LONGEVITY_PUBLISHED));
 });
 
+it("daterar eventsidan efter identitetsgrafen i rotlayouten", () => {
+  const event = getSitemap().find(({ url }) => new URL(url).pathname === "/event-och-lokaler");
+  expect(event).toBeDefined();
+  const date = String(event?.lastModified);
+  expect(Date.parse(date), `Eventsidans lastmod är ${date}`).toBeGreaterThanOrEqual(Date.parse("2026-12-03"));
+});
+
 it("kräver ett eget granskat datum för en ny tjänst", () => {
   const services = catalog.getServices();
   const spy = vi.spyOn(catalog, "getServices").mockReturnValue([...services, { ...services[0], slug: "ny-tjanst" }]);
