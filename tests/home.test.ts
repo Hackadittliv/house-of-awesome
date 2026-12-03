@@ -228,6 +228,24 @@ describe("om huset", () => {
 });
 
 describe("delningsbild och strukturerad data", () => {
+  it("kopplar varje identitetslänk till rätt verksamhet", () => {
+    const graph = businessJsonLd()["@graph"];
+    const house = graph.find((node) => node["@id"] === BUSINESS_ID);
+    const operatorId = "https://lifeisawesome.se/#organisation";
+    expect(house).toMatchObject({
+      sameAs: ["https://lifeisawesome.se/longevity-clinic"],
+      parentOrganization: { "@id": operatorId },
+    });
+    expect(graph.find((node) => node["@id"] === operatorId)?.sameAs).toEqual([
+      "https://lifeisawesome.se",
+      "https://www.facebook.com/PMandMC",
+      "https://www.instagram.com/life.is.awesome.official/",
+    ]);
+    const links = graph.flatMap((node) => node.sameAs ?? []);
+    expect(new Set(links).size).toBe(links.length);
+    for (const link of links) expect(new URL(link).protocol).toBe("https:");
+  });
+
   it("använder fasaden som startsidans OG bild", () => {
     expect(existsSync("src/app/opengraph-image.jpg")).toBe(true);
     expect(existsSync("src/app/opengraph-image.tsx")).toBe(false);

@@ -2,6 +2,7 @@ export type SiteConfig = {
   name: string;
   shortName: string;
   url: string;
+  sameAs: string[];
   tagline: string;
   description: string;
   locale: string;
@@ -11,6 +12,7 @@ export type SiteConfig = {
     orgNr: string;
     registeredAddress: string;
     url: string;
+    sameAs: string[];
     privacyPolicyUrl: string;
     termsUrl: string;
   };

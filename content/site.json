@@ -2,6 +2,7 @@
   "name": "House of Awesome",
   "shortName": "HOA",
   "url": "https://houseofawesome.se",
+  "sameAs": ["https://lifeisawesome.se/longevity-clinic"],
   "tagline": "Longevity, träning och återhämtning i Stora Höga.",
   "description": "House of Awesome i Stora Höga samlar tryckkammare, IHHT, EWOT, rödljus, gym och personlig coachning under ett tak. Drivs av Life Is Awesome AB.",
   "locale": "sv_SE",
@@ -11,6 +12,11 @@
     "orgNr": "559389-8363",
     "registeredAddress": "Krossekärr 517, 473 94 Henån",
     "url": "https://lifeisawesome.se",
+    "sameAs": [
+      "https://lifeisawesome.se",
+      "https://www.facebook.com/PMandMC",
+      "https://www.instagram.com/life.is.awesome.official/"
+    ],
     "privacyPolicyUrl": "https://lifeisawesome.se/integritetspolicy",
     "termsUrl": "https://lifeisawesome.se/villkor"
   },
