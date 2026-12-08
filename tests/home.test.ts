@@ -27,7 +27,9 @@ function decode(value: string): string {
 }
 
 function textOf(markup: string): string {
-  return decode(markup.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+  return decode(markup.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ").replace(/<[^>]+>/g, " "))
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 /** Attributvärde utan hänsyn till skiftläge, react-dom/server skriver till exempel srcSet och imageSrcSet. */
@@ -174,8 +176,13 @@ describe("startsidan", () => {
     expect(html.match(/<details\b/g)).toHaveLength(questions.length);
     for (const question of questions) expect(faq.map((item) => item.question)).toContain(question);
     expect(anchors(part).map((link) => link.href)).toContain("/faq");
-    // FAQPage finns redan på /faq och ska bara märkas upp på ett ställe.
-    expect(html).not.toContain("FAQPage");
+    // Startsidan märker upp exakt de tre synliga frågorna som FAQPage för AEO.
+    const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map((m) =>
+      JSON.parse(m[1]),
+    );
+    const faqSchema = scripts.find((node) => node["@type"] === "FAQPage");
+    expect(faqSchema).toBeDefined();
+    expect(faqSchema.mainEntity.map((entry: { name: string }) => entry.name)).toEqual(questions);
   });
 
   it("länkar varken till sidor som saknas på main", () => {

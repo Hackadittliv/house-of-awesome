@@ -4,13 +4,14 @@ import { ReferralLink as Link } from "@/components/ReferralLink";
 import { CtaLink } from "@/components/CtaLink";
 import { FacadeImage } from "@/components/FacadeImage";
 import { FaqList } from "@/components/FaqList";
+import { JsonLd } from "@/components/JsonLd";
 import { Wordmark } from "@/components/Logo";
 import { Avatar, Card, Grid, Section, cardClass, gridGap } from "@/components/v2/ui";
 import { getFaqItems, getService, site } from "@/lib/content";
 import { bookingUrl, founderConversationUrl } from "@/lib/links";
 import { founders, PORTRAITS } from "@/lib/people";
 import { REBECCA } from "@/lib/rebecca";
-import { pageMetadata } from "@/lib/seo";
+import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = {
   // OG bilden är fasaden i src/app/opengraph-image.jpg.
@@ -272,6 +273,8 @@ export default function HomePage() {
           <CtaLink href="/faq" variant="ghost">Fler frågor och svar</CtaLink>
         </div>
       </Section>
+
+      <JsonLd data={faqJsonLd(faq)} />
     </>
   );
 }
