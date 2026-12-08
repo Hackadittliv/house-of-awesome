@@ -25,7 +25,7 @@ const MAP_PINS: Record<string, { x: number; y: number }> = {
 
 function statusBadgeClass(status: PoweredByStatus): string {
   if (status === "active") return "border-hoa-gold/50 bg-hoa-gold/15 text-hoa-gold";
-  if (status === "partner_link_pending") return "border-hoa-line bg-hoa-surface/60 text-hoa-ink";
+  if (status === "partner_link_pending") return "border-hoa-line bg-hoa-card/60 text-hoa-ink";
   return "border-hoa-line bg-transparent text-hoa-ink-muted";
 }
 
@@ -54,6 +54,14 @@ export function PoweredByExplorer({ b2bHref }: { b2bHref: string }) {
     [],
   );
 
+  function handleFilterChange(nextFilter: FilterOption) {
+    setFilter(nextFilter);
+    const nextVisible = POWERED_BY_FACILITIES.filter((item) => facilityMatchesFilter(item, nextFilter));
+    if (nextVisible.length > 0 && !nextVisible.some((item) => item.slug === selectedSlug)) {
+      setSelectedSlug(nextVisible[0].slug);
+    }
+  }
+
   const activeBookingHref = selected.bookingUrl
     ? buildPoweredByBookingUrl(selected.bookingUrl, {
         source: "powered_by_map",
@@ -78,7 +86,7 @@ export function PoweredByExplorer({ b2bHref }: { b2bHref: string }) {
                 key={option.id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setFilter(option.id)}
+                onClick={() => handleFilterChange(option.id)}
                 className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium transition-colors ${
                   active
                     ? "border-hoa-gold bg-hoa-gold text-hoa-espresso"
@@ -108,22 +116,23 @@ export function PoweredByExplorer({ b2bHref }: { b2bHref: string }) {
           <div className="my-6 flex items-center justify-center rounded-xl border border-hoa-line/70 bg-hoa-bg/60 p-4">
             <svg
               viewBox="0 0 280 420"
-              role="img"
-              aria-label="Karta över Sverige med Powered By anläggningar"
+              role="group"
+              aria-label="Sverigekarta med Powered By anläggningar"
               className="h-auto w-full max-w-[260px]"
             >
               <path
+                aria-hidden="true"
                 d="M172 18 L194 42 L212 72 L208 106 L224 134 L214 166 L192 198 L196 232 L182 268 L174 304 L158 346 L138 384 L112 396 L94 374 L104 336 L98 296 L94 260 L108 228 L106 188 L118 148 L132 108 L146 66 L156 34 Z"
                 fill="rgba(201, 169, 106, 0.12)"
                 stroke="rgba(201, 169, 106, 0.55)"
                 strokeWidth="2"
               />
-              <circle cx="192" cy="242" r="2.5" fill="rgba(245, 241, 232, 0.45)" />
-              <text x="200" y="245" fill="rgba(245, 241, 232, 0.55)" fontSize="9">
+              <circle aria-hidden="true" cx="192" cy="242" r="2.5" fill="rgba(245, 241, 232, 0.45)" />
+              <text aria-hidden="true" x="200" y="245" fill="rgba(245, 241, 232, 0.55)" fontSize="9">
                 Stockholm
               </text>
-              <circle cx="116" cy="378" r="2.5" fill="rgba(245, 241, 232, 0.45)" />
-              <text x="124" y="381" fill="rgba(245, 241, 232, 0.55)" fontSize="9">
+              <circle aria-hidden="true" cx="116" cy="378" r="2.5" fill="rgba(245, 241, 232, 0.45)" />
+              <text aria-hidden="true" x="124" y="381" fill="rgba(245, 241, 232, 0.55)" fontSize="9">
                 Malmö
               </text>
 
@@ -148,7 +157,7 @@ export function PoweredByExplorer({ b2bHref }: { b2bHref: string }) {
                         setSelectedSlug(facility.slug);
                       }
                     }}
-                    className="cursor-pointer focus:outline-none"
+                    className="cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hoa-gold"
                   >
                     <circle
                       cx={coords.x}
@@ -208,15 +217,24 @@ export function PoweredByExplorer({ b2bHref }: { b2bHref: string }) {
               {activeBookingHref ? (
                 <CtaLink href={activeBookingHref}>Boka hos {selected.name}</CtaLink>
               ) : null}
-              {selected.websiteUrl ? (
-                <CtaLink href={selected.websiteUrl} variant={activeBookingHref ? "secondary" : "primary"}>
-                  Besök {selected.name}
-                </CtaLink>
-              ) : (
+              {selected.websiteUrl && selected.slug !== "house-of-awesome" ? (
+                <a
+                  href={selected.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full px-6 text-center font-display text-sm font-medium no-underline transition-colors sm:px-8 ${
+                    activeBookingHref
+                      ? "border border-hoa-line bg-hoa-bg text-hoa-ink hover:bg-hoa-hover"
+                      : "bg-hoa-gold text-hoa-espresso hover:bg-hoa-gold/90"
+                  }`}
+                >
+                  Besök {selected.name} (öppnas i ny flik)
+                </a>
+              ) : !activeBookingHref ? (
                 <CtaLink href={b2bHref} variant="secondary">
                   Anmäl intresse som partner
                 </CtaLink>
-              )}
+              ) : null}
             </div>
           </div>
         </div>

@@ -116,8 +116,8 @@ export const POWERED_BY_FACILITIES: PoweredByFacility[] = [
     coordinates: { lat: 57.624, lng: 11.933 },
     websiteUrl: "https://vilopunkt.se/",
     bookingUrl: null,
-    offerings: ["Återhämtning", "Longevity"],
-    summary: "Partneranläggning i Göteborg. Direkt bokningslänk kopplas på så snart partnerlänken är bekräftad.",
+    offerings: [],
+    summary: "Partneranläggning i Göteborg. Utbud och direkt bokningslänk visas så snart partnerunderlaget är bekräftat.",
     pendingFields: ["bookingUrl", "confirmedOfferings"],
   },
   {
@@ -175,6 +175,15 @@ export function parsePoweredByAttribution(search: string): PoweredByAttribution 
   return { source, partnerSlug, founderCode };
 }
 
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 export function buildPoweredByBookingUrl(
   baseUrl: string,
   options: {
@@ -184,9 +193,13 @@ export function buildPoweredByBookingUrl(
     origin?: string;
   },
 ): string {
-  const isInternal = baseUrl.startsWith("/") && !baseUrl.startsWith("//");
+  const trimmed = baseUrl.trim();
+  const isInternal = trimmed.startsWith("/") && !trimmed.startsWith("//");
   const fallbackOrigin = options.origin ?? "https://houseofawesome.se";
-  const url = new URL(baseUrl, fallbackOrigin);
+  const url = new URL(trimmed, fallbackOrigin);
+  if (!isInternal && url.protocol !== "https:") {
+    throw new Error("Endast relativa sökvägar eller https länkar tillåts.");
+  }
   const partnerSlug = normalizePoweredBySlug(options.partnerSlug);
   const founderCode = normalizePoweredBySlug(options.founderCode ?? null);
 
@@ -205,37 +218,56 @@ export function buildPartnerEmbedSnippet(partnerSlug: string, targetPath = "/bok
   htmlSnippet: string;
 } {
   const safeSlug = normalizePoweredBySlug(partnerSlug) ?? "partner";
-  const cleanPath = targetPath.startsWith("/") ? targetPath : `/${targetPath}`;
+  const trimmedPath = targetPath.trim();
+  const cleanPath =
+    trimmedPath.startsWith("/") && !trimmedPath.startsWith("//") && !/[\r\n"'<>]/.test(trimmedPath)
+      ? trimmedPath
+      : "/boka";
   const href = buildPoweredByBookingUrl(`${LIA_ORIGIN}${cleanPath}`, {
     source: "partner_site",
     partnerSlug: safeSlug,
     origin: LIA_ORIGIN,
   });
-  const htmlSnippet = `<a href="${href}" rel="noopener">Boka via Powered By Life Is Awesome</a>`;
+  const htmlSnippet = `<a href="${escapeHtmlAttr(href)}" rel="noopener">Boka via Powered By Life Is Awesome</a>`;
   return { href, htmlSnippet };
 }
 
 function percentBps(amountOre: number, bps: number): number {
-  if (amountOre <= 0 || bps <= 0) return 0;
-  return Math.round((amountOre * bps) / 10_000);
+  if (!Number.isFinite(amountOre) || !Number.isFinite(bps) || amountOre <= 0 || bps <= 0) return 0;
+  const clampedBps = Math.min(10_000, Math.max(0, bps));
+  return Math.round((amountOre * clampedBps) / 10_000);
 }
 
 /**
  * Beräknar provisionsfördelning i hela ören.
  * Regler:
  * 1. Endast betalda köp (paymentStatus === "paid") ger ersättning. Egna köp ger 0 kr.
- * 2. partner_site: kund bokar hos LIA/HOA från partnersida => partner får partnerBookingRateBps (15 %).
- * 3. powered_by_map: kund bokar hos partner via Powered By karta => LIA får partnerBookingRateBps (15 %).
- * 4. Founder: om kunden har en registrerad Founder och LIA har en provisionsintäkt (liaRevenueOre > 0),
+ * 2. partner_site: kund bokar hos LIA/HOA från extern partnersida => partner får partnerBookingRateBps (15 %).
+ * 3. powered_by_map: kund bokar hos extern partner via Powered By karta => LIA får partnerBookingRateBps (15 %).
+ * 4. Founder: om kunden har en registrerad Founder och LIA har en förmedlingsintäkt (liaRevenueOre > 0),
  *    får Founder founderShareOfLiaRevenueBps (15 %) av LIA:s intäkt.
  */
 export function calculatePoweredByCommission(
   input: PoweredByCommissionInput,
   rates: PoweredByCommissionRates = DEFAULT_POWERED_BY_RATES,
 ): PoweredByCommissionBreakdown {
+  if (!Number.isFinite(input.grossAmountOre)) {
+    return {
+      eligible: false,
+      reason: "invalid_amount",
+      source: input.source,
+      grossAmountOre: 0,
+      partnerPayoutOre: 0,
+      liaRevenueOre: 0,
+      founderPayoutOre: 0,
+      founderWalletPreviewOre: 0,
+    };
+  }
+
   const gross = Math.max(0, Math.round(input.grossAmountOre));
   const founderCode = normalizePoweredBySlug(input.founderCode);
   const originPartner = normalizePoweredBySlug(input.originPartnerSlug);
+  const bookingFacility = normalizePoweredBySlug(input.bookingFacilitySlug);
 
   if (input.paymentStatus !== "paid") {
     return {
@@ -276,6 +308,32 @@ export function calculatePoweredByCommission(
     };
   }
 
+  if (input.source === "partner_site" && (!originPartner || originPartner === "house-of-awesome" || originPartner === bookingFacility)) {
+    return {
+      eligible: false,
+      reason: "same_or_flagship_origin",
+      source: input.source,
+      grossAmountOre: gross,
+      partnerPayoutOre: 0,
+      liaRevenueOre: 0,
+      founderPayoutOre: 0,
+      founderWalletPreviewOre: 0,
+    };
+  }
+
+  if (input.source === "powered_by_map" && (!bookingFacility || bookingFacility === "house-of-awesome")) {
+    return {
+      eligible: false,
+      reason: "flagship_self_booking",
+      source: input.source,
+      grossAmountOre: gross,
+      partnerPayoutOre: 0,
+      liaRevenueOre: 0,
+      founderPayoutOre: 0,
+      founderWalletPreviewOre: 0,
+    };
+  }
+
   let partnerPayoutOre = 0;
   let liaRevenueOre = 0;
 
@@ -307,15 +365,16 @@ export function calculatePoweredByCommission(
 }
 
 function escapeCsvCell(value: unknown): string {
-  const str = String(value ?? "");
-  return /[";\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+  const raw = String(value ?? "");
+  const safe = /^[\t\r ]*[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  return /[";\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
 
 function formatSek(ore: number): string {
   return (ore / 100).toFixed(2).replace(".", ",");
 }
 
-export function poweredByLedgerToCsv(rows: PoweredByLedgerRow[]): string {
+export function poweredByLedgerToCsv(rows: PoweredByLedgerRow[], includeVoid = false): string {
   const header = [
     "Datum",
     "Bokning",
@@ -329,7 +388,8 @@ export function poweredByLedgerToCsv(rows: PoweredByLedgerRow[]): string {
     "Founder andel kr",
     "Status",
   ];
-  const lines = rows.map((row) =>
+  const exportableRows = includeVoid ? rows : rows.filter((row) => row.status !== "void");
+  const lines = exportableRows.map((row) =>
     [
       row.createdAt.slice(0, 10),
       row.bookingRef,
@@ -346,5 +406,5 @@ export function poweredByLedgerToCsv(rows: PoweredByLedgerRow[]): string {
       .map(escapeCsvCell)
       .join(";"),
   );
-  return [header.join(";"), ...lines].join("\n");
+  return `\uFEFF${[header.join(";"), ...lines].join("\n")}`;
 }

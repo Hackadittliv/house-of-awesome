@@ -13,7 +13,7 @@ const title = "Powered By anläggningar";
 export const metadata = pageMetadata({
   title,
   description:
-    "Utforska anläggningar i nätverket Powered By Life Is Awesome i Sverige. Hitta bokningsbara platser, se vilka partners som är på väg in och läs hur samarbetet fungerar.",
+    "Utforska anläggningar i nätverket Powered By Life Is Awesome i Sverige. Hitta bokningsbara platser och se vilka partners som är på väg in.",
   path: "/powered-by",
 });
 
@@ -99,7 +99,7 @@ export default function PoweredByPage() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <CtaLink href={partnerInquiryHref}>Läs mer för verksamheter</CtaLink>
-            <CtaLink href="/kontakt" variant="secondary">
+            <CtaLink href="/besok" variant="secondary">
               Kontakta oss om partnerskap
             </CtaLink>
           </div>
