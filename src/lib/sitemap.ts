@@ -20,6 +20,7 @@ const pages: { path: keyof typeof history; priority: number }[] = [
   { path: "/tjanster", priority: 0.9 },
   { path: "/medlemskap", priority: 0.9 },
   { path: "/om", priority: 0.7 },
+  { path: "/powered-by", priority: 0.8 },
   { path: "/halsoambassador", priority: 0.7 },
   { path: "/longevity-behandlingar", priority: 0.9 },
   { path: "/funktionsmedicin", priority: 0.8 },

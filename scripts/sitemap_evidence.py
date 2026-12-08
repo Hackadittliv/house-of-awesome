@@ -13,6 +13,7 @@ PAGES = {
     "/tjanster": ["src/components/ServiceCard.tsx"],
     "/medlemskap": [CTA, "content/memberships.json"],
     "/om": [CTA],
+    "/powered-by": [CTA, "src/components/powered-by/PoweredByExplorer.tsx", "src/lib/powered-by.ts"],
     "/halsoambassador": [CTA],
     "/longevity-behandlingar": [CTA],
     "/funktionsmedicin": [CTA],

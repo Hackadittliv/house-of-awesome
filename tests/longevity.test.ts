@@ -236,7 +236,7 @@ describe.each([false, true])("publicering = %s", (published) => {
   it("styr sitemap och bevarar övriga sidor och tjänster", () => {
     const entries = getSitemap(published);
     const paths = entries.map((entry) => new URL(entry.url).pathname);
-    expect(entries).toHaveLength(published ? 34 : 31);
+    expect(entries).toHaveLength(published ? 35 : 32);
     expect(new Set(paths).size).toBe(entries.length);
     for (const { url, lastModified } of entries) {
       const path = new URL(url).pathname;
