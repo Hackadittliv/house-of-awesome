@@ -100,7 +100,7 @@ def verify_home(body):
 def verify_sitemap(body):
     expected = {ORIGIN + path: day for path, day in sitemap_dates().items()}
     root = ElementTree.fromstring(body)
-    require(root.tag == NS + "urlset" and len(root) == 34, "Webbplatskartan ska ha 34 poster")
+    require(root.tag == NS + "urlset" and len(root) == 35, "Webbplatskartan ska ha 35 poster")
     seen = {}
     for entry in root:
         locs = entry.findall(NS + "loc")
