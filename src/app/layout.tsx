@@ -46,6 +46,10 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
+  verification: {
+    google: "HXJFlCbkmzNbRlNVeCG930zGa_m2xhkrQovboyq5qWc",
+    other: { "msvalidate.01": "E35A7E4AAD62AC81E9D6E749F940E10C" },
+  },
   robots: process.env.NEXT_PUBLIC_ASSESSMENT_REVIEW === "true" ? { index: false, follow: false } : undefined,
 };
 
