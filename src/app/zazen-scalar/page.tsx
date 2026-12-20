@@ -1,4 +1,6 @@
+import { FaqSection } from "@/components/FaqSection";
 import { Bullets, Hero, Section } from "@/components/v2/ui";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -27,6 +29,7 @@ export default function Page() {
           <p className="text-center text-sm text-hoa-ink-muted">Vi beskriver tekniken utifrån format och tillverkarens tekniska data, utan medicinska effektlöften.</p>
         </div>
       </Section>
+      <FaqSection items={getPageFaqs("zazen-scalar")} band />
     </>
   );
 }

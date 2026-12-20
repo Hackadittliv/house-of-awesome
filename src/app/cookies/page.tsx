@@ -2,9 +2,11 @@ import { ReferralLink as Link } from "@/components/ReferralLink";
 
 import { Container } from "@/components/Container";
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
+import { FaqSection } from "@/components/FaqSection";
 import { PageHeader } from "@/components/PageHeader";
 import { Prose } from "@/components/Prose";
 import { CONSENT_STORAGE_KEY, trackers } from "@/lib/consent";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -42,7 +44,8 @@ export default function CookiesPage() {
   }
 
   return (
-    <Container className="py-14 md:py-20">
+    <>
+      <Container className="py-14 md:py-20">
       <PageHeader
         eyebrow="Integritet"
         title="Cookies"
@@ -110,5 +113,7 @@ export default function CookiesPage() {
         <CookieSettingsButton className="mt-8 inline-flex min-h-11 max-w-full items-center justify-center rounded-lia-md border border-hoa-gold px-5 py-2.5 text-sm font-medium text-hoa-gold transition-colors hover:bg-hoa-gold hover:text-hoa-bg" />
       </div>
     </Container>
+    <FaqSection items={getPageFaqs("cookies")} band />
+    </>
   );
 }

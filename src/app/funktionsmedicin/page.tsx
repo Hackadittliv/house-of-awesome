@@ -1,6 +1,8 @@
 import { CtaLink } from "@/components/CtaLink";
+import { FaqSection } from "@/components/FaqSection";
 import { Bullets, Card, Grid, Hero, Section } from "@/components/v2/ui";
 import { SHORT_CALL_SLUG, bookingUrl, inquiryUrl } from "@/lib/links";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -43,6 +45,7 @@ export default function Page() {
           Provtagning utförs av behörig personal när det krävs. Resultat tolkas tillsammans med symtom, historik och annan relevant information.
         </p>
       </Section>
+      <FaqSection items={getPageFaqs("funktionsmedicin")} band />
     </>
   );
 }

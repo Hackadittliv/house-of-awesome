@@ -1,6 +1,8 @@
 import { CtaLink } from "@/components/CtaLink";
+import { FaqSection } from "@/components/FaqSection";
 import { Bullets, Card, Grid, Hero, Section, Soon, Steps } from "@/components/v2/ui";
 import { inquiryUrl } from "@/lib/links";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -67,6 +69,7 @@ export default function Page() {
         </Grid>
         <div className="mt-8 text-center"><CtaLink href={inquiry}>Gör en förfrågan om longevity-resa</CtaLink></div>
       </Section>
+      <FaqSection items={getPageFaqs("longevity-resor")} />
     </>
   );
 }

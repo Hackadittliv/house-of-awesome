@@ -1,6 +1,8 @@
 import { CtaLink } from "@/components/CtaLink";
+import { FaqSection } from "@/components/FaqSection";
 import { Avatar, Card, Grid, Hero, Section } from "@/components/v2/ui";
 import { founderConversationUrl } from "@/lib/links";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { founders, PORTRAITS } from "@/lib/people";
 import { pageMetadata } from "@/lib/seo";
 
@@ -65,6 +67,7 @@ export default function Page() {
           ))}
         </Grid>
       </Section>
+      <FaqSection items={getPageFaqs("om")} />
     </>
   );
 }

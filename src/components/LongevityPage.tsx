@@ -2,13 +2,16 @@ import { ReferralLink as Link } from "@/components/ReferralLink";
 
 import { CtaLink } from "@/components/CtaLink";
 import { Disclaimer } from "@/components/Disclaimer";
+import { Eyebrow } from "@/components/Eyebrow";
+import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { Prose } from "@/components/Prose";
 import { Avatar, Card, Grid, Hero, Section } from "@/components/v2/ui";
 import { ANNE_BOOKING_URL } from "@/lib/anne";
 import { bookingUrl, SHORT_CALL_SLUG } from "@/lib/links";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { PORTRAITS } from "@/lib/people";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 import type { LongevityPageContent } from "@/lib/types";
 
 export function LongevityPage({ content, placement, portrait = false }: {
@@ -16,6 +19,7 @@ export function LongevityPage({ content, placement, portrait = false }: {
   placement: "anne" | "blodanalys" | "foretag";
   portrait?: boolean;
 }) {
+  const faqItems = getPageFaqs(placement);
   return (
     <>
       <Hero
@@ -77,6 +81,10 @@ export function LongevityPage({ content, placement, portrait = false }: {
             </div>
           </div>
         ) : null}
+        <div id="vanliga-fragor" className="mx-auto mt-12 max-w-3xl space-y-6 border-t border-hoa-line pt-10 text-left">
+          <Eyebrow tone="bronze">Vanliga frågor</Eyebrow>
+          <FaqList items={faqItems} heading="h3" />
+        </div>
         <Disclaimer text={content.disclaimer} className="mx-auto mt-10" />
         <nav aria-label="Läs vidare" className="mt-8">
           <ul className="flex flex-wrap justify-center gap-x-8 gap-y-2">
@@ -88,6 +96,7 @@ export function LongevityPage({ content, placement, portrait = false }: {
           </ul>
         </nav>
       </Section>
+      <JsonLd data={faqJsonLd(faqItems)} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Hem", path: "/" }, { name: content.h1, path: content.path }])} />
     </>
   );

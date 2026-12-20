@@ -263,9 +263,11 @@ describe("delningsbild och strukturerad data", () => {
     expect(pageMetadata({ title: "Tjänst", description: "Text", path: "/tjanster/hbot-60", ownOgImage: true }).openGraph).not.toHaveProperty("images");
   });
 
-  it("ger övriga sidor fasaden som standardbild", () => {
+  it("ger övriga sidor och tjänstesidor fasaden som statisk OG bild med filändelse", () => {
     expect(DEFAULT_OG_IMAGE.url).toBe("/opengraph-image.jpg");
+    expect(existsSync("src/app/tjanster/[slug]/opengraph-image.tsx")).toBe(false);
     expect(pageMetadata({ title: "Om oss", description: "Text", path: "/om" }).openGraph?.images).toEqual([DEFAULT_OG_IMAGE]);
+    expect(pageMetadata({ title: "Tjänst", description: "Text", path: "/tjanster/hbot-60" }).openGraph?.images).toEqual([DEFAULT_OG_IMAGE]);
   });
 
   it("visar fasaden som verksamhetens bild i JSON-LD", () => {

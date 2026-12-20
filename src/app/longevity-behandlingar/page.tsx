@@ -1,7 +1,9 @@
 import { CtaLink } from "@/components/CtaLink";
+import { FaqSection } from "@/components/FaqSection";
 import { Bullets, Card, Grid, Hero, Section } from "@/components/v2/ui";
 import { formatDuration, formatSek, getService, memberPassPrices, site } from "@/lib/content";
 import { SHORT_CALL_SLUG, bookingUrl, inquiryUrl } from "@/lib/links";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -77,6 +79,7 @@ export default function Page() {
           <CtaLink href="/medlemskap#medlemspriser" variant="ghost">Se priser och villkor för de kommande medlemskapen</CtaLink>
         </div>
       </Section>
+      <FaqSection items={getPageFaqs("longevity-behandlingar")} band />
     </>
   );
 }

@@ -6,10 +6,12 @@ import { describe, expect, it } from "vitest";
 import { findCopyViolations } from "../scripts/copy-rules.mjs";
 import faq from "../content/faq.json";
 import memberships from "../content/memberships.json";
+import pageFaqs from "../content/page-faqs.json";
 import services from "../content/services.json";
 import site from "../content/site.json";
 import longevity from "../content/longevity.json";
 import { HEALTH_DISCLAIMER, getServices } from "@/lib/content";
+import { getServiceFaqs } from "@/lib/page-faqs";
 
 function strings(value: unknown): string[] {
   if (typeof value === "string") return [value];
@@ -61,11 +63,13 @@ describe("språkregler", () => {
   const texts = [
     ...strings(services),
     ...strings(faq),
+    ...strings(pageFaqs),
     ...strings(memberships),
     ...strings(site),
     ...strings(longevity),
     HEALTH_DISCLAIMER,
     ...getServices().map((service) => service.priceLabel ?? ""),
+    ...getServices().flatMap((service) => strings(getServiceFaqs(service))),
   ];
 
   it.each(texts.map((text) => [text.slice(0, 60), text]))("innehåll: %s", (_label, text) => {

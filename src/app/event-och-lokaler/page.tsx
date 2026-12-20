@@ -1,8 +1,10 @@
 import { EventCard } from "@/components/events/EventDetail";
+import { FaqSection } from "@/components/FaqSection";
 import { HOA_EVENT_SLUG, readEventCatalog } from "@/lib/events";
 import { CtaLink } from "@/components/CtaLink";
 import { Card, Grid, Hero, Section, Soon } from "@/components/v2/ui";
 import { inquiryUrl } from "@/lib/links";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -38,6 +40,7 @@ export default async function Page() {
           <CtaLink href={inquiry}>Förfrågan om event</CtaLink>
         </div>
       </Section>
+      <FaqSection items={getPageFaqs("event-och-lokaler")} />
     </>
   );
 }

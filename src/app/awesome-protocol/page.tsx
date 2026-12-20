@@ -1,7 +1,9 @@
 import { CtaLink } from "@/components/CtaLink";
+import { FaqSection } from "@/components/FaqSection";
 import { Card, Grid, Hero, Section, Steps } from "@/components/v2/ui";
 import { formatDuration, getService } from "@/lib/content";
 import { bookingUrl } from "@/lib/links";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -41,6 +43,7 @@ export default function Page() {
           </Card>
         </Grid>
       </Section>
+      <FaqSection items={getPageFaqs("awesome-protocol")} />
     </>
   );
 }

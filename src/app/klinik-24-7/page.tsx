@@ -1,5 +1,7 @@
 import { CtaLink } from "@/components/CtaLink";
+import { FaqSection } from "@/components/FaqSection";
 import { Card, Grid, Hero, Section, Soon, Steps } from "@/components/v2/ui";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -29,6 +31,7 @@ export default function Page() {
         ]} />
         <div className="mt-8 text-center"><Soon>Appen och klinikerna kommer snart</Soon></div>
       </Section>
+      <FaqSection items={getPageFaqs("klinik-24-7")} />
     </>
   );
 }

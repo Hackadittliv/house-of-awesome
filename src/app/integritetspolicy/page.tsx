@@ -2,11 +2,13 @@ import { ReferralAnchor, ReferralLink as Link } from "@/components/ReferralLink"
 
 
 import { Container } from "@/components/Container";
+import { FaqSection } from "@/components/FaqSection";
 import { PageHeader } from "@/components/PageHeader";
 import { Prose, ProseHeading } from "@/components/Prose";
 import { site } from "@/lib/content";
 import { trackers } from "@/lib/consent";
 import { mailtoUrl } from "@/lib/links";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { paymentReceiverLine } from "@/lib/seller";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,7 +25,8 @@ export default function IntegritetspolicyPage() {
   const anyTracker = Boolean(trackers.gaMeasurementId || trackers.metaPixelId);
 
   return (
-    <Container className="py-14 md:py-20">
+    <>
+      <Container className="py-14 md:py-20">
       <PageHeader
         eyebrow="Integritet"
         title="Integritetspolicy"
@@ -113,5 +116,7 @@ export default function IntegritetspolicyPage() {
         </Prose>
       </div>
     </Container>
+    <FaqSection items={getPageFaqs("integritetspolicy")} band />
+    </>
   );
 }

@@ -1,9 +1,11 @@
 import { Container } from "@/components/Container";
 import { CtaLink } from "@/components/CtaLink";
+import { FaqSection } from "@/components/FaqSection";
 import { PageHeader } from "@/components/PageHeader";
 import { Section, cardClass } from "@/components/v2/ui";
 import { site } from "@/lib/content";
 import { bookingUrl, mailtoUrl, mapsUrl, telUrl } from "@/lib/links";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -104,6 +106,7 @@ export default function BesokPage() {
             </div>
           </section>
         </div>
+        <FaqSection items={getPageFaqs("besok")} embedded />
       </Section>
     </>
   );

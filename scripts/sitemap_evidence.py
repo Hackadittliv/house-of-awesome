@@ -132,8 +132,8 @@ def sitemap_dates():
         dates[path] = max(meta, image, image_meta, source_date(page, *extra),
                           longevity_dates.get(path, ""), site.get(path, ""))
 
-    template = source_date("src/app/tjanster/[slug]/page.tsx", "src/app/tjanster/[slug]/opengraph-image.tsx",
-                           "src/lib/og.tsx", "src/assets/og-logo-liggande-guld.png", "src/assets/og-bakgrund.jpg", CTA)
+    template = source_date("src/app/tjanster/[slug]/page.tsx", "src/components/FaqSection.tsx",
+                           "src/lib/page-faqs.ts", CTA)
     copy_file = "content/services.json"
     services = json.loads((ROOT / copy_file).read_text())
     catalog = record_dates(catalog_sources, copy_file, "content/services.snapshot.json")

@@ -1,0 +1,359 @@
+{
+  "anne": [
+    {
+      "id": "anne-bakgrund",
+      "question": "Vilken utbildning och bakgrund har Anne Wevers?",
+      "answer": "Anne Wevers är hälsovetare med två masterexamina, terapeut inom klinisk psykoneuroimmunologi med fyra års utbildning samt doktorand vid Universidad de Granada. Hon har även en Executive MBA och vidareutbildning i psykologi och nutrition."
+    },
+    {
+      "id": "anne-vard",
+      "question": "Ersätter Anne Wevers sjukvården eller ställer hon diagnoser?",
+      "answer": "Nej. Anne saknar legitimation som vårdpersonal, ställer inga diagnoser och ger ingen medicinsk behandling. Hennes arbete är ett komplement till vården. Har du symtom eller en sjukdom ska du kontakta vården, och vid livshotande tillstånd ringer du 112."
+    },
+    {
+      "id": "anne-introduktion",
+      "question": "Hur bokar jag ett första samtal kring upplägg med Anne?",
+      "answer": "Du kan börja med ett kostnadsfritt samtal på 10 minuter med Patrik för att se om Anne passar dina mål. Du kan också boka en personlig hälsointroduktion på 20 minuter direkt med Anne för 95 €, som dras av om du går vidare med ett program hos Whole Labs."
+    }
+  ],
+  "blodanalys": [
+    {
+      "id": "blodanalys-innehall",
+      "question": "Vad ingår i Longevity Blodanalys?",
+      "answer": "Longevity Blodanalys bygger på utvalda biomarkörer anpassade separat för män och kvinnor med fokus på ämnesomsättning, hormoner och näringsstatus. Provet analyseras av ett ackrediterat laboratorium och du får en skriftlig sammanställning samt en uppskattning av din biologiska ålder."
+    },
+    {
+      "id": "blodanalys-medicinsk",
+      "question": "Är Longevity Blodanalys en medicinsk utredning?",
+      "answer": "Nej. Analysen är en hälsokartläggning ur ett livsstilsperspektiv och ingen medicinsk utredning. Den biologiska åldern är en uppskattning och ingen exakt mätning. Vid avvikande värden hänvisar vi dig till din vårdcentral eller läkare."
+    },
+    {
+      "id": "blodanalys-plan",
+      "question": "Hur går jag vidare med en personlig longevityplan efter provsvaret?",
+      "answer": "Som tillval kan vi utforma en personlig longevityplan utifrån dina resultat och mål, med livsstil, kost, återhämtning samt utrustning som IHHT, rödljus, bastu, kallbad och vitamindropp. Pris och paketval går vi igenom i ett kostnadsfritt 10 minuters samtal med Patrik."
+    }
+  ],
+  "foretag": [
+    {
+      "id": "foretag-innehall",
+      "question": "Vad ingår i Longevity Hälsostrategi för företag?",
+      "answer": "Upplägget tas fram tillsammans med Whole Labs och Anne Wevers och omfattar Longevity Blodanalys med individuell skriftlig återkoppling, en företagsportal med anonymiserad gruppdata, arbetsplatsoptimering samt workshops och föreläsningar. Wearables finns som tillval efter samtycke."
+    },
+    {
+      "id": "foretag-integritet",
+      "question": "Vad kan arbetsgivaren se i företagsportalen?",
+      "answer": "Deltagandet är frivilligt och varje medarbetare äger sina egna provsvar och lämnar uttryckligt samtycke före provtagning och användning av wearables. Bolaget ser bara anonymiserad data på gruppnivå, och varje visad grupp omfattar minst 10 personer."
+    },
+    {
+      "id": "foretag-provtagning",
+      "question": "Hur sker provtagning och eventuell uppföljning för företag?",
+      "answer": "Provtagning utförs på arbetsplatsen eller hos en samarbetspartner i närheten. Behandlingar som tillval ges av legitimerad vårdpersonal via vår medicinska partner. Strategin är ett komplement till företagshälsovård och vid avvikande värden hänvisas medarbetaren till vårdcentral eller läkare."
+    }
+  ],
+  "tjanster": [
+    {
+      "id": "tjanster-bokning",
+      "question": "Vilka tjänster kan bokas direkt och vilka bokas efter förfrågan?",
+      "answer": "Tryckkammare, Celloxy IHHT, EWOT, rödljus, Longevity coach och ett kostnadsfritt kort samtal med Patrik har egna kalendrar för direktbokning hos Life Is Awesome. The Awesome Protocol, InBody, vitamindropp, blodprovtagning och funktionsmedicin bokas efter en kort förfrågan eller ett inledande samtal."
+    },
+    {
+      "id": "tjanster-plats",
+      "question": "Vilka tjänster sker på plats i Stora Höga och vilka är digitala?",
+      "answer": "Behandlingar, mätningar och utrustning sker i huset på Brålandsvägen 29 i Stora Höga. Kort samtal med Patrik och samtal med Longevity coach sker digitalt via videosamtal så att du kan delta oavsett var i landet du bor."
+    },
+    {
+      "id": "tjanster-medicinskt",
+      "question": "Vilka delar av utbudet är medicinska?",
+      "answer": "Vitamindropp och provtagning är de medicinska delarna i huset. Intravenös behandling erbjuds endast när ansvarig, behörig vårdgivare bedömer att det är lämpligt och ges av legitimerad personal. Övrig vägledning ställer inte diagnos och ersätter inte vård."
+    }
+  ],
+  "medlemskap": [
+    {
+      "id": "medlemskap-priser",
+      "question": "Vad kostar de kommande medlemskapen i House of Awesome?",
+      "answer": "Medlemskap kostar 111 kr per månad och ger medlemspriser på pass du bokar själv samt 10 % rabatt på övrigt utbud utom produkter med eget medlemspris. All inclusive kostar 1 444 kr per månad och inkluderar två pass med EWOT per kalendervecka samt obegränsat rödljus/PEMF. Alla priser inkluderar 25 % moms."
+    },
+    {
+      "id": "medlemskap-bindning",
+      "question": "Har försäljningen av medlemskap öppnat och vilken bindningstid gäller?",
+      "answer": "Försäljningen har ännu inte öppnat. Just nu kan du anmäla intresse hos Life Is Awesome helt kostnadsfritt och utan bindning. När du senare tecknar ett betalt medlemskap gäller sex månaders bindningstid och automatisk månadsbetalning."
+    },
+    {
+      "id": "medlemskap-introduktion",
+      "question": "Vad krävs för att få digital nyckel och boka obemannade pass?",
+      "answer": "För tillträde dygnet runt krävs ett betalt medlemskap, en kostnadsfri grundintroduktion godkänd av personalen och en aktiverad digital nyckel. För att boka Celloxy på egen hand behövs dessutom ett godkänt körkort för Celloxy för 999 kr inklusive en behandling med terapeut."
+    }
+  ],
+  "om": [
+    {
+      "id": "om-bolag",
+      "question": "Vem står bakom och driver House of Awesome?",
+      "answer": "House of Awesome drivs av Life Is Awesome AB (org.nr 559389 8363), grundat av Patrik och Alexandra. I teamet ingår även coach Lucas Eliasson för gymmet och Basläger, Christian Wederbrand för den digitala plattformen samt delägaren Per Berglund genom EB Invest."
+    },
+    {
+      "id": "om-varfor",
+      "question": "Varför startades House of Awesome i Stora Höga?",
+      "answer": "Huset växte fram ur Patrik och Alexandras egen erfarenhet av långvariga hälsoutmaningar och insikten att ordningen på insatser spelar roll. Målet var att samla träning, återhämtning, teknik och vägledning under ett tak i Stora Höga."
+    },
+    {
+      "id": "om-b2b",
+      "question": "Samarbetar House of Awesome med kliniker och andra anläggningar?",
+      "answer": "Ja. I huset prövar Life Is Awesome AB protokoll med utvalda teknikpartners, och genom Life Is Awesome Professional hjälper bolaget kliniker, gym och företag att bygga egna hälsoanläggningar."
+    }
+  ],
+  "powered-by": [
+    {
+      "id": "powered-by-vad",
+      "question": "Vad är nätverket Powered By Life Is Awesome?",
+      "answer": "Powered By samlar utvalda anläggningar för träning, återhämtning och longevity i Sverige. House of Awesome i Stora Höga är navet i nätverket och fler anslutna partneranläggningar läggs till på Sverigekartan löpande."
+    },
+    {
+      "id": "powered-by-sparning",
+      "question": "Hur fungerar bokning och källspårning via Sverigekartan?",
+      "answer": "På kartan ser du vilka platser som är bokningsbara i dag och vilka partners som väntar på sina slutliga bokningslänkar. Varje bokning via kartan eller en partners webbplats får en tydlig källtagg så att ersättningen hamnar hos rätt anläggning."
+    },
+    {
+      "id": "powered-by-anslut",
+      "question": "Hur gör en anläggning eller klinik för att ansluta sig?",
+      "answer": "Verksamheter som vill ansluta sig hör av sig via Life Is Awesome Professional eller kontaktsidan. Då går teamet igenom teknik, bokningslänk, källspårning och intäktsdelning baserad på faktiska betalda bokningar samt Founder upplägget."
+    }
+  ],
+  "halsoambassador": [
+    {
+      "id": "ambassador-kostnad",
+      "question": "Vem kan bli hälsoambassadör och kostar det något?",
+      "answer": "Alla privatpersoner är välkomna och det är helt kostnadsfritt att registrera sig som hälsoambassadör hos Life Is Awesome. Om du redan har ett konto där använder du samma konto och får en personlig tipslänk."
+    },
+    {
+      "id": "ambassador-ersattning",
+      "question": "Hur stor är ersättningen för en hälsoambassadör?",
+      "answer": "Du väljer mellan 10 % kontant ersättning och 15 % i Awesome kredit på den godkända förtjänsten för tjänsten. Vid 1 000 kr i godkänd förtjänst motsvarar det 100 kr kontant eller 150 kr i Awesome kredit. Egna köp ger ingen ersättning."
+    },
+    {
+      "id": "ambassador-tid",
+      "question": "Hur länge gäller kopplingen till en kund som tipsats?",
+      "answer": "När kopplingen till den tipsade personen eller företaget har verifierats gäller den i tolv månader. Under den perioden kan kvalificerade köp från kunden som du själv tipsade ge dig ersättning."
+    }
+  ],
+  "longevity-behandlingar": [
+    {
+      "id": "longevity-beh-vilka",
+      "question": "Vilka longevitybehandlingar finns på plats i Stora Höga?",
+      "answer": "På Brålandsvägen 29 i Stora Höga finns fyra huvudbehandlingar: Celloxy IHHT (intermittent syreträning i vila), tryckkammare (HBOT med 1,5 ATA och 93 till 95 % syre i 60 eller 80 minuter), rödljus på 660 nm med PEMF samt EWOT (intervallträning med extra syre)."
+    },
+    {
+      "id": "longevity-beh-halsodeklaration",
+      "question": "Krävs någon genomgång eller hälsodeklaration före första passet?",
+      "answer": "Ja. Före första sessionen i tryckkammaren fyller du i en hälsodeklaration som gås igenom tillsammans med personalen, bland annat kring öronproblem och klaustrofobi. Celloxy IHHT sker övervakat och lämplighet bedöms före start."
+    },
+    {
+      "id": "longevity-beh-boka",
+      "question": "Kan jag boka enstaka pass utan att vara medlem?",
+      "answer": "Ja. Alla fyra behandlingarna kan bokas som bemannade enstaka pass direkt i bokningen utan medlemskap. Om du är osäker på vilken behandling som passar dig bäst kan du börja med ett kostnadsfritt 10 minuters rådgivningssamtal."
+    }
+  ],
+  "funktionsmedicin": [
+    {
+      "id": "fm-tester",
+      "question": "Vilka tester och analyser kan efterfrågas inom funktionsmedicin?",
+      "answer": "I House of Awesome kan du boka blodprover som analyseras via europeiska laboratorier samt göra en förfrågan kring analyser för DNA metylering, borrelia samt tungmetaller och mögel. Vilka analyser som erbjuds beror på frågeställning och laboratoriets aktuella utbud."
+    },
+    {
+      "id": "fm-information",
+      "question": "Får jag information om metod och pris innan ett test beställs?",
+      "answer": "Ja. Du får tydlig information om syfte, metod, begränsningar och pris före beställning. Provtagning utförs av behörig personal när det krävs."
+    },
+    {
+      "id": "fm-tolkning",
+      "question": "Hur hanteras provsvaren och vad händer vid avvikande värden?",
+      "answer": "Du går igenom provsvaren tillsammans med oss vid en vägledning i funktionsmedicin, där resultaten tolkas ihop med symtom och historik som ett komplement till vården. Avvikande värden hänvisas till vårdcentral eller läkare."
+    }
+  ],
+  "behandlingar-och-samtal": [
+    {
+      "id": "beh-utbud",
+      "question": "Vilka behandlingar och samtal erbjuds för kropp och sinne?",
+      "answer": "Här samlas energimedicinsk healingterapi (EMHT) med Rebecca Gustafsson på plats eller på distans, livsstilscoachning på 1 timme för 1 500 kr, vägledning i funktionsmedicin på 1 timme för 1 500 kr samt kroppsorienterad traumaterapi och samtal. Information om bioresonans tillkommer senare."
+    },
+    {
+      "id": "beh-terapeuter",
+      "question": "Hur bokar jag tid hos terapeuterna och coacherna i huset?",
+      "answer": "Varje terapeut och coach har en egen bokningslänk eller förfrågningsväg på sitt kort. Healing hos Rebecca bokas efter förfrågan, coachning bokas direkt och för vägledning eller samtal kan du boka ett kort inledande samtal eller skicka förfrågan."
+    },
+    {
+      "id": "beh-hyra",
+      "question": "Kan jag som terapeut hyra behandlingsrum i House of Awesome?",
+      "answer": "Ja. Terapeuter som vill arbeta i ett hus med diagnostik, gym och behandlingar kan skicka en förfrågan via sidan för att få mer information om att hyra behandlingsrum i Stora Höga."
+    }
+  ],
+  "awesome-protocol": [
+    {
+      "id": "protocol-steg",
+      "question": "Vilka tre steg ingår i The Awesome Protocol?",
+      "answer": "Signaturpasset tar totalt 60 minuter och består av tre delar: först cirka 25 minuter kraft med kettlebells och funktionell styrka, sedan cirka 20 minuter syre med EWOT (intervallträning med extra syre) och till sist 15 minuter rödljus för nedvarvning."
+    },
+    {
+      "id": "protocol-niva",
+      "question": "Vem passar passet för och hur ofta rekommenderas det?",
+      "answer": "The Awesome Protocol anpassas efter din nivå och passar oavsett ålder eller tidigare träningsvana. En till två gånger i veckan räcker långt, och vid första besöket går vi igenom allt med dig och mäter din startpunkt med InBody."
+    },
+    {
+      "id": "protocol-boka",
+      "question": "Hur bokar jag ett provpass eller enstaka delar?",
+      "answer": "För att boka hela signaturpasset med coach skickar du en förfrågan så hjälper vi dig att hitta en tid. EWOT och rödljus finns också som separata pass med tydliga styckpriser och klippkortspriser."
+    }
+  ],
+  "klinik-24-7": [
+    {
+      "id": "klinik-koncept",
+      "question": "Vad ingår i konceptet för en obemannad klinik dygnet runt?",
+      "answer": "Konceptet bygger på mindre, obemannade kliniker med 15 minuters helkroppsljus i rödljussäng, en Zazen Scalar 300 Core i lokalen samt en automat med longevitykaffe för 30 kr och ett utvalt sortiment hälsoprodukter."
+    },
+    {
+      "id": "klinik-besok",
+      "question": "Hur planeras ett besök i en obemannad klinik att gå till?",
+      "answer": "Tanken är tre enkla steg: först en introduktion som ger körkort i House of Awesome eller digitalt, sedan tidsbokning i appen där mobilen öppnar dörren och slutligen loggning av pass och protokoll i medlemsportalen."
+    },
+    {
+      "id": "klinik-status",
+      "question": "När öppnar de obemannade klinikerna och vad gäller i dag?",
+      "answer": "Appen och de separata obemannade klinikerna är under planering och kommer snart. Redan nu kan du läsa om medlemskapen för huset i Stora Höga och anmäla intresse kostnadsfritt."
+    }
+  ],
+  "event-och-lokaler": [
+    {
+      "id": "event-egna",
+      "question": "Vilka typer av event och workshops planeras i House of Awesome?",
+      "answer": "Huset planerar egna föreläsningar, inspirationsdagen Cirkeln med partners och provsessioner, workshopen Andning och kyla med certifierad instruktör i Wim Hof Method samt föreläsningen Allt ligger i livsstilen med Patrik och Alexandra."
+    },
+    {
+      "id": "event-hyra",
+      "question": "Kan företag, föreläsare eller terapeuter hyra huset?",
+      "answer": "Ja. Du kan skicka en förfrågan om att hyra huset för en kvällsföreläsning, halvdagsworkshop, heldag med mat och upplevelser eller en företagsdag med mätningar, inspiration och The Awesome Protocol."
+    },
+    {
+      "id": "event-priser",
+      "question": "Var hittar jag datum och priser för att hyra lokalen?",
+      "answer": "Detaljer om platser, teknik, priser och kommande eventdatum publiceras löpande. Redan i dag kan du skicka en förfrågan via knappen på sidan för att diskutera upplägg och önskat datum."
+    }
+  ],
+  "longevity-resor": [
+    {
+      "id": "resor-program",
+      "question": "Vilka längder finns på longevityresor i Bohuslän?",
+      "answer": "Programmen finns i tre längder: Awesome Reset på 3 nätter som introduktion till ditt protokoll, kärnprogrammet Awesome Week på 7 nätter samt Awesome Deep på 14 nätter med utökad diagnostik och ett års digital uppföljning."
+    },
+    {
+      "id": "resor-upplagg",
+      "question": "Hur fungerar upplägget före, under och efter resan?",
+      "answer": "Före ankomst fyller du i hälsoformulär, har videosamtal och gör hemtester så arbetet kan börja dag ett. På plats görs baslinjemätning och ett dagligt protokoll med bland annat träning, tryckkammare, kallbad och samtal. Efteråt får du skriftligt protokoll och digital uppföljning efter 90 dagar."
+    },
+    {
+      "id": "resor-tillval",
+      "question": "Vilka tillval och boendealternativ planeras kring resan?",
+      "answer": "Resan kan anpassas med medföljande partner, privat coach, extra sessioner och transfer från Landvetter cirka 45 minuter bort. Partnerboenden i närområdet och slutliga priser per program publiceras snart, och du kan redan nu skicka en förfrågan."
+    }
+  ],
+  "butik": [
+    {
+      "id": "butik-sortiment",
+      "question": "Vad säljer House of Awesome i butiken?",
+      "answer": "Sortimentet består av utvalda produkter som teamet själva använder: ett eget labbtestat longevitykaffe rostat med ett lokalt rosteri, utvalda kosttillskott med personliga tips samt utrustning för hemmet som tryckkammare, rödljus, PEMF och Scalar via Life Is Awesome Professional."
+    },
+    {
+      "id": "butik-presentkort",
+      "question": "Hur köper jag presentkort och hur levereras det?",
+      "answer": "Du väljer belopp och betalar direkt i presentkortsformuläret på sidan. Presentkortskoden skickas sedan direkt via mejl och kan användas som upplevelse i huset."
+    },
+    {
+      "id": "butik-webbutik",
+      "question": "Finns alla produkter och träningskläder i en webbutik redan nu?",
+      "answer": "Webbutiken och en egen kollektion träningskläder i naturmaterial är på väg och kommer snart. Presentkort går att köpa direkt på sidan redan i dag, och för utrustning till hemmet når du teamet via Life Is Awesome Professional."
+    }
+  ],
+  "zazen-scalar": [
+    {
+      "id": "zazen-vad",
+      "question": "Vad är Zazen Scalar i House of Awesome?",
+      "answer": "Zazen Scalar består av elektriska wellnessprodukter från Zazen Health Solutions som tillverkaren kallar scalar generatorer. Panelerna finns placerade i hela House of Awesome och omger lokalen under träning, vila och behandling."
+    },
+    {
+      "id": "zazen-modeller",
+      "question": "Vilka tekniska data anger tillverkaren för modellerna?",
+      "answer": "Zazen Health Solutions tillverkar två format: den fristående modellen Scalar 300 Core och den större kvadratiska panelen 500 Core. Tillverkaren anger 24 V DC matning och högst 24 W effekt för båda modellerna."
+    },
+    {
+      "id": "zazen-effekt",
+      "question": "Ger House of Awesome medicinska löften kring Zazen Scalar?",
+      "answer": "Nej. Vi beskriver tekniken strikt utifrån format och tillverkarens tekniska data utan några medicinska effektlöften. Du är välkommen att kliva in i huset i Stora Höga och uppleva miljön själv."
+    }
+  ],
+  "besok": [
+    {
+      "id": "besok-adress",
+      "question": "Var ligger House of Awesome och hur kontaktar jag er?",
+      "answer": "Huset ligger på Brålandsvägen 29, 444 60 Stora Höga i Stenungsunds kommun. Du når oss på telefon 073 349 08 36 eller mejl info@lifeisawesome.se, där samma team svarar för både House of Awesome och Life Is Awesome."
+    },
+    {
+      "id": "besok-oppettider",
+      "question": "Vilka öppettider gäller för besök i huset?",
+      "answer": "Just nu tar vi emot besök på förbokade bemannade tider som visas direkt i bokningskalendern. Tillträde dygnet runt planeras för framtida medlemmar med godkänd grundintroduktion och aktiv digital nyckel."
+    },
+    {
+      "id": "besok-borja",
+      "question": "Hur gör jag om jag är osäker på vilken tid jag ska boka?",
+      "answer": "Om du är osäker på vad som passar bäst kan du börja med ett kostnadsfritt kort samtal innan du bokar en behandling, eller anmäla intresse för kommande medlemskap för obemannade pass."
+    }
+  ],
+  "behovsanalys": [
+    {
+      "id": "behovsanalys-syfte",
+      "question": "Vad är behovsanalysen på House of Awesome?",
+      "answer": "Behovsanalysen är ett kort formulär där du berättar vad du vill komma vidare med för dig själv, ditt hem eller din verksamhet. Utifrån dina svar lyssnar vi och hjälper dig hitta ett passande nästa steg."
+    },
+    {
+      "id": "behovsanalys-data",
+      "question": "Hur hanteras svaren som jag skickar i behovsanalysen?",
+      "answer": "Formulären tillhandahålls av Life Is Awesome AB och svaren skickas direkt till verksamhetens gemensamma system för att kunna följa upp din förfrågan. Inga verktyg för analys eller marknadsföring laddas på sidan."
+    },
+    {
+      "id": "behovsanalys-alternativ",
+      "question": "Kan jag få personlig hjälp utan att fylla i formuläret?",
+      "answer": "Ja. Om du föredrar direkt kontakt eller saknar JavaScript kan du alltid nå oss via sidan Besök och kontakt på telefon 073 349 08 36 eller via mejl på info@lifeisawesome.se."
+    }
+  ],
+  "integritetspolicy": [
+    {
+      "id": "integritet-ansvarig",
+      "question": "Vem är personuppgiftsansvarig för houseofawesome.se?",
+      "answer": "Life Is Awesome AB, org.nr 559389 8363, med registrerad adress Krossekärr 517, 473 94 Henån driver House of Awesome och är personuppgiftsansvarig. Kontakt för integritetsfrågor sker via info@lifeisawesome.se."
+    },
+    {
+      "id": "integritet-uppgifter",
+      "question": "Vilka uppgifter behandlas när jag besöker webbplatsen eller bokar?",
+      "answer": "Vid besök sparas tekniska loggar för drift och säkerhet hos webbhotellet Netlify samt ditt lokala cookieval. Vid bokning, köp av presentkort, medlemskap eller hälsodeklaration hanteras uppgifterna av Life Is Awesome AB i det gemensamma bokningssystemet. Vi säljer aldrig dina uppgifter."
+    },
+    {
+      "id": "integritet-rattigheter",
+      "question": "Vilka rättigheter har jag gällande mina personuppgifter?",
+      "answer": "Du har rätt att begära tillgång, rättelse, radering, begränsning, invändning eller dataportabilitet samt att när som helst återkalla ett samtycke genom att mejla info@lifeisawesome.se. Du kan även lämna klagomål till Integritetsskyddsmyndigheten på imy.se."
+    }
+  ],
+  "cookies": [
+    {
+      "id": "cookies-vilka",
+      "question": "Vilka cookies eller vilken lagring använder houseofawesome.se?",
+      "answer": "Sajten sparar en nödvändig inställning i webbläsarens localStorage för att komma ihåg ditt cookieval. Just nu används inga verktyg för analys eller marknadsföring, och sådana laddas bara om du först lämnat ditt samtycke."
+    },
+    {
+      "id": "cookies-andra",
+      "question": "Hur ändrar jag mina cookieinställningar i efterhand?",
+      "answer": "Du kan när som helst öppna och ändra ditt val via knappen för cookieinställningar här på cookiesidan eller längst ned på webbplatsen, samt genom att rensa lagringen i din webbläsare."
+    },
+    {
+      "id": "cookies-bokning",
+      "question": "Gäller samma cookieinställningar när jag går vidare till bokningen?",
+      "answer": "När du går vidare till bokning hamnar du på lifeisawesome.se som drivs av samma bolag med egen cookiebanner och egna cookieinställningar."
+    }
+  ]
+}

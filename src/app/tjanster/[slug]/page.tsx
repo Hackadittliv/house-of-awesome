@@ -6,12 +6,14 @@ import { Container } from "@/components/Container";
 import { CtaLink } from "@/components/CtaLink";
 import { Disclaimer } from "@/components/Disclaimer";
 import { Eyebrow } from "@/components/Eyebrow";
+import { FaqSection } from "@/components/FaqSection";
 import { HeadingText } from "@/components/HeadingText";
 import { JsonLd } from "@/components/JsonLd";
 import { cardClass } from "@/components/v2/ui";
 import { categoryLabels, formatDuration, getService, getServices, site } from "@/lib/content";
 import { fitStyle } from "@/lib/heading";
 import { bookingUrl, inquiryUrl } from "@/lib/links";
+import { getServiceFaqs } from "@/lib/page-faqs";
 import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -31,7 +33,6 @@ export async function generateMetadata({ params }: PageProps<"/tjanster/[slug]">
       .filter(Boolean)
       .join(" "),
     path: `/tjanster/${service.slug}`,
-    ownOgImage: true,
   });
 }
 
@@ -184,6 +185,8 @@ export default async function ServicePage({ params }: PageProps<"/tjanster/[slug
           </Container>
         </section>
       ) : null}
+
+      <FaqSection items={getServiceFaqs(service)} title={`Vanliga frågor om ${service.shortName}`} band />
 
       <JsonLd data={serviceJsonLd(service)} />
       <JsonLd

@@ -1,7 +1,9 @@
 import { ReferralAnchor } from "@/components/ReferralLink";
 import { AssessmentExperience } from "@/components/assessment/AssessmentExperience";
 import { Container } from "@/components/Container";
+import { FaqSection } from "@/components/FaqSection";
 import { PageHeader } from "@/components/PageHeader";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -31,6 +33,7 @@ export default function AssessmentPage() {
           </noscript>
         </Container>
       </section>
+      <FaqSection items={getPageFaqs("behovsanalys")} />
     </>
   );
 }

@@ -1,10 +1,12 @@
 import { Container } from "@/components/Container";
 import { CtaLink } from "@/components/CtaLink";
+import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { PoweredByExplorer } from "@/components/powered-by/PoweredByExplorer";
 import { Section, Steps } from "@/components/v2/ui";
 import { fitStyle } from "@/lib/heading";
 import { b2bUrl } from "@/lib/links";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { POWERED_BY_FACILITIES } from "@/lib/powered-by";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -105,6 +107,8 @@ export default function PoweredByPage() {
           </div>
         </div>
       </Section>
+
+      <FaqSection items={getPageFaqs("powered-by")} band />
 
       <JsonLd data={facilitiesItemListJsonLd()} />
       <JsonLd

@@ -2,8 +2,10 @@ import Image from "next/image";
 
 import { Container } from "@/components/Container";
 import { CtaLink } from "@/components/CtaLink";
+import { FaqSection } from "@/components/FaqSection";
 import { Section, Steps } from "@/components/v2/ui";
 import { fitStyle } from "@/lib/heading";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { pageMetadata } from "@/lib/seo";
 
 const title = "Bli hälsoambassadör";
@@ -63,6 +65,7 @@ export default function HalsoambassadorPage() {
           <CtaLink href={signup} className="mt-8">Registrera mig hos Life Is Awesome</CtaLink>
         </div>
       </Section>
+      <FaqSection items={getPageFaqs("halsoambassador")} band />
     </>
   );
 }

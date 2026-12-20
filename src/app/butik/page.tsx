@@ -1,7 +1,9 @@
 import { CtaLink } from "@/components/CtaLink";
+import { FaqSection } from "@/components/FaqSection";
 import { Card, Grid, Hero, Section, Soon } from "@/components/v2/ui";
 import { GiftCardForm } from "@/components/giftcard/GiftCardForm";
 import { b2bUrl } from "@/lib/links";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { pageMetadata } from "@/lib/seo";
 
 const b2b = () => b2bUrl("butik");
@@ -30,6 +32,7 @@ export default function Page() {
       <Section id="presentkort" eyebrow="Presentkort" title="Ge bort en upplevelse" lead="Välj belopp och betala direkt. Koden kommer via e-post." band>
         <GiftCardForm />
       </Section>
+      <FaqSection items={getPageFaqs("butik")} />
     </>
   );
 }

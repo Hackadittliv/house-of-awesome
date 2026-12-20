@@ -1,7 +1,9 @@
 import { CtaLink } from "@/components/CtaLink";
+import { FaqSection } from "@/components/FaqSection";
 import { Bullets, Card, Grid, Hero, Section } from "@/components/v2/ui";
 import { formatSek, getMemberships, memberPassPrices, site } from "@/lib/content";
 import { bookingUrl, membershipUrl } from "@/lib/links";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -63,6 +65,7 @@ export default function Page() {
           <CtaLink href={bookingUrl(null, "membership_staffed")}>Se bemannade tider</CtaLink>
         </div>
       </Section>
+      <FaqSection items={getPageFaqs("medlemskap")} band />
     </>
   );
 }

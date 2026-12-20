@@ -1,11 +1,13 @@
 import { Container } from "@/components/Container";
 import { Disclaimer } from "@/components/Disclaimer";
+import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Section, gridGap } from "@/components/v2/ui";
 import { getBookableServices, getInquiryServices } from "@/lib/content";
 import { fitStyle } from "@/lib/heading";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -64,6 +66,8 @@ export default function TjansterPage() {
             ))}
           </div>
         </section>
+
+        <FaqSection items={getPageFaqs("tjanster")} embedded />
 
         <Disclaimer className="mt-14" />
       </Section>

@@ -1,6 +1,8 @@
 import { CtaLink } from "@/components/CtaLink";
+import { FaqSection } from "@/components/FaqSection";
 import { Avatar, Card, Grid, Hero, Section, Soon } from "@/components/v2/ui";
 import { SHORT_CALL_SLUG, bookingUrl, inquiryUrl } from "@/lib/links";
+import { getPageFaqs } from "@/lib/page-faqs";
 import { PORTRAITS } from "@/lib/people";
 import { practitioners } from "@/lib/practitioners";
 import { REBECCA } from "@/lib/rebecca";
@@ -112,6 +114,7 @@ export default function Page() {
           </Card>
         </Grid>
       </Section>
+      <FaqSection items={getPageFaqs("behandlingar-och-samtal")} band />
     </>
   );
 }
