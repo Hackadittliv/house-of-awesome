@@ -71,7 +71,12 @@
     {
       "id": "medlemskap-priser",
       "question": "Vad kostar de kommande medlemskapen i House of Awesome?",
-      "answer": "Medlemskap kostar 111 kr per månad och ger medlemspriser på pass du bokar själv samt 10 % rabatt på övrigt utbud utom produkter med eget medlemspris. All inclusive kostar 1 444 kr per månad och inkluderar två pass med EWOT per kalendervecka samt obegränsat rödljus/PEMF. Alla priser inkluderar 25 % moms."
+      "answer": "Medlemskap kostar 111 kr per månad och ger medlemspriser på pass du bokar själv. All inclusive kostar 1 444 kr per månad och inkluderar två pass med EWOT per kalendervecka samt obegränsat rödljus/PEMF. Alla priser inkluderar 25 % moms."
+    },
+    {
+      "id": "medlemskap-rabatt",
+      "question": "När gäller medlemsrabatten?",
+      "answer": "När medlemskapen öppnar kan du få 10 % rabatt på utvalda bemannade tjänster. Logga in och välj en tid inom din betalda medlemsperiod. Rabatten gäller bara när den visas i kassan och kan inte kombineras med presentkort eller andra rabatter."
     },
     {
       "id": "medlemskap-bindning",

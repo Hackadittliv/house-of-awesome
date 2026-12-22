@@ -62,7 +62,6 @@ export default function Page() {
             <p className="text-xs text-hoa-ink-muted">Hälsodeklaration före första behandlingen, bland annat för öronproblem och klaustrofobi.</p>
             <SessionOption slug="hbot-60" placement="longevity_hbot" />
             <SessionOption slug="hbot-80" placement="longevity_hbot" />
-            <p className="text-sm leading-relaxed text-hoa-ink-muted">När medlemskapen öppnar omfattas tryckkammaren av husets medlemsrabatt.</p>
           </Card>
           <Card id="rodljus-pemf" title="Rödljus + PEMF" image={{ src: "/images/rodljus.webp", alt: "En person ligger avslappnad under rödljuspanelen i House of Awesome" }} text={<p>Rött ljus på 660 nm kombinerat med PEMF. Du ligger bekvämt och slappnar av i en lugn och behaglig behandling.</p>}>
             <Bullets items={["Ett skönt avslut efter träningen", "Särskilt uppskattat under de mörka årstiderna"]} />

@@ -40,7 +40,7 @@ export default function Page() {
         </Grid>
       </Section>
       <Section id="medlemspriser" title="Vad kostar ett pass när medlemskapen öppnar?" lead="Med grundmedlemskapet betalar du per pass. Med All inclusive ingår två pass med EWOT per kalendervecka och obegränsat antal pass med rödljus/PEMF.">
-        <p className="mx-auto mb-6 max-w-3xl">Medlemspriserna gäller pass du bokar själv. För en behandling med terapeut ser du det ordinarie priset i bokningen.</p>
+        <p className="mx-auto mb-6 max-w-3xl">Medlemspriserna gäller pass du bokar själv. För en behandling med terapeut ser du det ordinarie priset i bokningen. Kontrollera i kassan om du får medlemsrabatt innan du betalar.</p>
         <dl className="mx-auto max-w-3xl divide-y divide-hoa-line">
           {memberPrices.map(([name, price]) => (
             <div key={name} className="grid gap-1 py-4 sm:grid-cols-2 sm:gap-6">
