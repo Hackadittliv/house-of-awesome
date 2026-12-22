@@ -1,11 +1,15 @@
 import pageFaqsData from "../../content/page-faqs.json";
 import { formatDuration, site } from "@/lib/content";
+import { membershipStatus } from "@/lib/membership-sales";
 import type { FaqItem, Service } from "@/lib/types";
 
 export type PageFaqKey = keyof typeof pageFaqsData;
 
 export function getPageFaqs(key: PageFaqKey): FaqItem[] {
-  return pageFaqsData[key];
+  if (key !== "medlemskap") return pageFaqsData[key];
+  return pageFaqsData[key].map(item => item.id === "medlemskap-bindning"
+    ? { ...item, answer: membershipStatus() + " " + item.answer }
+    : item);
 }
 
 /**

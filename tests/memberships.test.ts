@@ -12,7 +12,26 @@ vi.mock("@/lib/reach-status", () => ({
 }));
 
 (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-afterEach(() => window.history.replaceState({}, "", "/"));
+afterEach(() => {
+  vi.unstubAllEnvs();
+  window.history.replaceState({}, "", "/");
+});
+
+it.each(["enabled", "true", "ENABLED", "enabled ", ""])("visar bara vägen till medlemsval för exakt säljsignal (%s)", async value => {
+  vi.stubEnv("VITE_LIA247_LIVE_SALES", value);
+  const live = value === "enabled";
+  const page = document.createElement("main");
+  page.innerHTML = renderToStaticMarkup(createElement(MedlemskapPage));
+  const text = page.textContent!;
+  expect(text).toContain("666 kr under sex månader");
+  expect(text).toContain("8 664 kr under sex månader");
+  expect(text.includes("Försäljningen har ännu inte öppnat")).toBe(!live);
+  expect(text).toContain(live ? "Välj All inclusive" : "Anmäl intresse för All inclusive");
+  expect(page.querySelector('a[href="https://lifeisawesome.se/auth?next=%2Fboka"]')).not.toBeNull();
+  expect(page.querySelector('a[href="https://lifeisawesome.se/villkor#medlemskap-247"]')).not.toBeNull();
+  expect(page.querySelector('form, a[href*="stripe.com"]')).toBeNull();
+  expect((await getLlms().text()).includes("Försäljningen har ännu inte öppnat")).toBe(!live);
+});
 
 function expectStaffedDiscount(text: string) {
   expect(text).toContain("10 % rabatt på utvalda bemannade tjänster");

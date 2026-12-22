@@ -9,6 +9,7 @@ import {
   site,
 } from "@/lib/content";
 import { bookingUrl } from "@/lib/links";
+import { membershipStatus } from "@/lib/membership-sales";
 import { REBECCA } from "@/lib/rebecca";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -29,14 +30,14 @@ export function GET() {
   const healingOptions = REBECCA.options.map((option) => `${option.label}, ${option.price}`).join(". ");
 
   const memberships = getMemberships()
-    .map((plan) => `- ${plan.name}: ${formatSek(plan.pricePerMonth)} per månad. ${plan.items.join(", ")}.`)
+    .map((plan) => `- ${plan.name}: ${formatSek(plan.pricePerMonth)} per månad. Minst ${formatSek(plan.pricePerMonth * 6)} under sex månader. ${plan.items.join(", ")}.`)
     .join("\n");
 
   const body = `# ${site.name}
 
 > ${site.description}
 
-${site.name} är ett hus för träning, återhämtning och longevity på ${formatAddress()}, i Stenungsunds kommun. Huset drivs av ${site.operator.legalName} (org.nr ${site.operator.orgNr}), som också driver ${site.operator.url}. Tidigare namn: ${site.formerName}. Bokning och betalning sker via Life Is Awesome. Den ordinarie kalendern gäller bemannade tider. Medlemskalendern för obemannade pass öppnar senare.
+${site.name} är ett hus för träning, återhämtning och longevity på ${formatAddress()}, i Stenungsunds kommun. Huset drivs av ${site.operator.legalName} (org.nr ${site.operator.orgNr}), som också driver ${site.operator.url}. Tidigare namn: ${site.formerName}. Bokning och betalning sker via Life Is Awesome. Den ordinarie kalendern gäller bemannade tider. För obemannade pass krävs betalt medlemskap och godkänd introduktion.
 
 ## Kontakt
 
@@ -57,7 +58,7 @@ ${inquiry}
 
 ## Medlemskap (6 månaders bindningstid, automatisk månadsbetalning inklusive 25 % moms)
 
-Försäljningen har ännu inte öppnat. Du kan göra en kostnadsfri intresseanmälan via ${absoluteUrl("/medlemskap")}.
+${membershipStatus()} Läs mer på ${absoluteUrl("/medlemskap")}. Medlemsvillkor finns hos ${site.operator.url}/villkor#medlemskap-247.
 
 ${memberships}
 
