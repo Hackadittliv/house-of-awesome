@@ -3,6 +3,7 @@ import membershipsData from "../../content/memberships.json";
 import servicesCopyData from "../../content/services.json";
 import snapshotData from "../../content/services.snapshot.json";
 import siteData from "../../content/site.json";
+import { membershipStatus } from "@/lib/membership-sales";
 
 import type {
   FaqItem,
@@ -87,6 +88,7 @@ export function getMemberships(): Membership[] {
 export function getFaqItems(): FaqItem[] {
   const example = getService("redlight-20");
   return faqData.map((item) => {
+    if (item.id === "medlemskap") return { ...item, answer: membershipStatus() + " " + item.answer };
     if (item.id !== "priser" || !example?.bookable || !example.durationMinutes || !example.priceLabel) return item;
     return {
       ...item,

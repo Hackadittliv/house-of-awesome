@@ -70,13 +70,18 @@
   "medlemskap": [
     {
       "id": "medlemskap-priser",
-      "question": "Vad kostar de kommande medlemskapen i House of Awesome?",
-      "answer": "Medlemskap kostar 111 kr per månad och ger medlemspriser på pass du bokar själv samt 10 % rabatt på övrigt utbud utom produkter med eget medlemspris. All inclusive kostar 1 444 kr per månad och inkluderar två pass med EWOT per kalendervecka samt obegränsat rödljus/PEMF. Alla priser inkluderar 25 % moms."
+      "question": "Vad kostar medlemskapen i House of Awesome?",
+      "answer": "Medlemskap kostar 111 kr per månad och ger medlemspriser på pass du bokar själv. All inclusive kostar 1 444 kr per månad och inkluderar två pass med EWOT per kalendervecka samt obegränsat rödljus/PEMF. Alla priser inkluderar 25 % moms."
+    },
+    {
+      "id": "medlemskap-rabatt",
+      "question": "När gäller medlemsrabatten?",
+      "answer": "Som medlem kan du få 10 % rabatt på utvalda bemannade tjänster hos Life Is Awesome. Logga in och välj en tid inom din betalda medlemsperiod. Rabatten gäller bara när den visas i kassan och kan inte kombineras med presentkort eller andra rabatter. Externa utövare och event är undantagna."
     },
     {
       "id": "medlemskap-bindning",
       "question": "Har försäljningen av medlemskap öppnat och vilken bindningstid gäller?",
-      "answer": "Försäljningen har ännu inte öppnat. Just nu kan du anmäla intresse hos Life Is Awesome helt kostnadsfritt och utan bindning. När du senare tecknar ett betalt medlemskap gäller sex månaders bindningstid och automatisk månadsbetalning."
+      "answer": "Vid köp gäller sex månaders bindningstid och automatisk månadsbetalning. Du kan säga upp medlemskapet på medlemssidan. Du ser slutdatumet innan du bekräftar."
     },
     {
       "id": "medlemskap-introduktion",
@@ -217,7 +222,7 @@
     {
       "id": "klinik-status",
       "question": "När öppnar de obemannade klinikerna och vad gäller i dag?",
-      "answer": "Appen och de separata obemannade klinikerna är under planering och kommer snart. Redan nu kan du läsa om medlemskapen för huset i Stora Höga och anmäla intresse kostnadsfritt."
+      "answer": "Appen och de separata obemannade klinikerna är under planering och kommer snart. Du kan läsa om medlemskapen för huset i Stora Höga på vår medlemssida."
     }
   ],
   "event-och-lokaler": [
@@ -297,12 +302,12 @@
     {
       "id": "besok-oppettider",
       "question": "Vilka öppettider gäller för besök i huset?",
-      "answer": "Just nu tar vi emot besök på förbokade bemannade tider som visas direkt i bokningskalendern. Tillträde dygnet runt planeras för framtida medlemmar med godkänd grundintroduktion och aktiv digital nyckel."
+      "answer": "Just nu tar vi emot besök på förbokade bemannade tider som visas direkt i bokningskalendern. Tillträde dygnet runt kräver betalt medlemskap, godkänd grundintroduktion och aktiv digital nyckel."
     },
     {
       "id": "besok-borja",
       "question": "Hur gör jag om jag är osäker på vilken tid jag ska boka?",
-      "answer": "Om du är osäker på vad som passar bäst kan du börja med ett kostnadsfritt kort samtal innan du bokar en behandling, eller anmäla intresse för kommande medlemskap för obemannade pass."
+      "answer": "Om du är osäker på vad som passar bäst kan du börja med ett kostnadsfritt kort samtal innan du bokar en behandling, eller läsa om medlemskap för obemannade pass."
     }
   ],
   "behovsanalys": [

@@ -12,6 +12,8 @@ import { bookingUrl } from "@/lib/links";
 it("visar katalogens tider, priser och båda länkarna vid rätt behandling", () => {
   const page = document.createElement("main");
   page.innerHTML = renderToStaticMarkup(createElement(TreatmentPage));
+  expect(page.querySelector("article#tryckkammare")!.textContent).not.toMatch(/rabatt/i);
+  expect(page.querySelector('a[href="/medlemskap#medlemspriser"]')).not.toBeNull();
   const options = [
     ["celloxy-ihht", "ihht-50", "longevity_ihht"],
     ["tryckkammare", "hbot-60", "longevity_hbot"],

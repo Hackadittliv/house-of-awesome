@@ -52,7 +52,7 @@ export default function Page() {
             <Bullets items={["Ett lugnt sätt att arbeta med kondition och uthållighet", "Upplevelsen är individuell"]} />
             <p className="text-xs text-hoa-ink-muted">Övervakad session. Lämplighet bedöms före start.</p>
             <SessionOption slug="ihht-50" placement="longevity_ihht" />
-            <p className="text-sm leading-relaxed text-hoa-ink-muted">När medlemskapen öppnar kan du boka Celloxy på egen hand för {formatSek(memberPassPrices.celloxy)} per pass efter godkänt Celloxy-körkort. Priset gäller även med All inclusive.</p>
+            <p className="text-sm leading-relaxed text-hoa-ink-muted">I medlemskalendern kan du boka Celloxy på egen hand för {formatSek(memberPassPrices.celloxy)} per pass efter godkänt Celloxy-körkort. Priset gäller även med All inclusive.</p>
           </Card>
           <Card id="tryckkammare" title="Tryckkammare (HBOT)" image={{ src: "/images/tryckkammare-hoa.webp", alt: "Den vita tryckkammaren i House of Awesome med en bänk i ljust trä" }} text={<>
             <p className="mb-3 text-hoa-ink-muted">1,5 ATA med 93 till 95 % syre.</p>
@@ -62,21 +62,20 @@ export default function Page() {
             <p className="text-xs text-hoa-ink-muted">Hälsodeklaration före första behandlingen, bland annat för öronproblem och klaustrofobi.</p>
             <SessionOption slug="hbot-60" placement="longevity_hbot" />
             <SessionOption slug="hbot-80" placement="longevity_hbot" />
-            <p className="text-sm leading-relaxed text-hoa-ink-muted">När medlemskapen öppnar omfattas tryckkammaren av husets medlemsrabatt.</p>
           </Card>
           <Card id="rodljus-pemf" title="Rödljus + PEMF" image={{ src: "/images/rodljus.webp", alt: "En person ligger avslappnad under rödljuspanelen i House of Awesome" }} text={<p>Rött ljus på 660 nm kombinerat med PEMF. Du ligger bekvämt och slappnar av i en lugn och behaglig behandling.</p>}>
             <Bullets items={["Ett skönt avslut efter träningen", "Särskilt uppskattat under de mörka årstiderna"]} />
             <SessionOption slug="redlight-20" placement="longevity_redlight" />
-            <p className="text-sm leading-relaxed text-hoa-ink-muted">När medlemskapen öppnar kostar ett pass på egen hand {formatSek(memberPassPrices.redlight)} med Medlemskap. Med All inclusive ingår obegränsat antal pass.</p>
+            <p className="text-sm leading-relaxed text-hoa-ink-muted">I medlemskalendern kostar ett pass på egen hand {formatSek(memberPassPrices.redlight)} med Medlemskap. Med All inclusive ingår obegränsat antal pass.</p>
           </Card>
           <Card id="ewot" title="EWOT" text={<p>Intervallträning med högkoncentrerat syre via mask. Kort, intensivt och tidseffektivt. Hjärtat i The Awesome Protocol.</p>}>
             <Bullets items={["Ett nytt sätt att utmana kondition och uthållighet", "Intensitet anpassad efter din nivå", "Kombinera med rödljus för ett komplett pass"]} />
             <SessionOption slug="ewot-15" placement="longevity_ewot" />
-            <p className="text-sm leading-relaxed text-hoa-ink-muted">När medlemskapen öppnar kostar ett pass på egen hand {formatSek(memberPassPrices.ewot)} med Medlemskap. Med All inclusive ingår två pass per kalendervecka. Ytterligare pass kostar {formatSek(memberPassPrices.ewot)} styck.</p>
+            <p className="text-sm leading-relaxed text-hoa-ink-muted">I medlemskalendern kostar ett pass på egen hand {formatSek(memberPassPrices.ewot)} med Medlemskap. Med All inclusive ingår två pass per kalendervecka. Ytterligare pass kostar {formatSek(memberPassPrices.ewot)} styck.</p>
           </Card>
         </Grid>
         <div className="mt-8 text-center">
-          <CtaLink href="/medlemskap#medlemspriser" variant="ghost">Se priser och villkor för de kommande medlemskapen</CtaLink>
+          <CtaLink href="/medlemskap#medlemspriser" variant="ghost">Se priser och villkor för medlemskapen</CtaLink>
         </div>
       </Section>
       <FaqSection items={getPageFaqs("longevity-behandlingar")} band />
