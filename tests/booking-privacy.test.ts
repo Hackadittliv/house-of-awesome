@@ -116,10 +116,10 @@ describe("tacksidan", () => {
     expect(confirmationView({ sessionId: SESSION, details: paid, paymentStatus: "confirmed" })).toBe("confirmed");
   });
 
-  it("visar avbruten eller obetald betalning som inte bokad", () => {
+  it("visar ny bokning bara efter en verifierat utebliven betalning", () => {
     expect(confirmationView({ sessionId: SESSION, details: paid, paymentStatus: "not_paid" })).toBe("not_paid");
-    expect(confirmationView({ sessionId: SESSION, details: paid, paymentStatus: "unknown" })).toBe("not_paid");
-    expect(confirmationView({ sessionId: null, details: paid, paymentStatus: null })).toBe("not_paid");
+    expect(confirmationView({ sessionId: SESSION, details: paid, paymentStatus: "unknown" })).toBe("unverified");
+    expect(confirmationView({ sessionId: null, details: paid, paymentStatus: null })).toBe("unverified");
   });
 
   it("betald men sent registrerad bokning går till manuell bekräftelse", () => {
