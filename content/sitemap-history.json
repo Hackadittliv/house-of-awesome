@@ -1,7 +1,7 @@
 {
   "/": {"date": "2026-12-08", "source": "synkad FAQPage strukturerad data på startsidan"},
   "/tjanster": {"date": "2026-12-20", "source": "synkad FAQPage strukturerad data och vanliga frågor"},
-  "/medlemskap": {"date": "2026-12-22", "source": "samordnade medlemsvillkor, minsta kostnad och inloggad bokning hos Life Is Awesome"},
+  "/medlemskap": {"date": "2026-12-23", "source": "förtydligade inbjudan, tidsgräns, bokning av grundintroduktion och digital nyckel"},
   "/om": {"date": "2026-12-20", "source": "synkad FAQPage strukturerad data och vanliga frågor"},
   "/powered-by": {"date": "2026-12-20", "source": "synkad FAQPage strukturerad data och vanliga frågor"},
   "/halsoambassador": {"date": "2026-12-20", "source": "synkad FAQPage strukturerad data och vanliga frågor"},
@@ -9,7 +9,7 @@
   "/funktionsmedicin": {"date": "2026-12-20", "source": "synkad FAQPage strukturerad data och vanliga frågor"},
   "/behandlingar-och-samtal": {"date": "2026-12-20", "source": "synkad FAQPage strukturerad data och vanliga frågor"},
   "/awesome-protocol": {"date": "2026-12-20", "source": "synkad FAQPage strukturerad data och vanliga frågor"},
-  "/klinik-24-7": {"date": "2026-12-22", "source": "förtydligade hänvisningen till husets medlemskap i vanliga frågor"},
+  "/klinik-24-7": {"date": "2026-12-23", "source": "visar separata vägar till husets medlemskap och information för inbjudna"},
   "/event-och-lokaler": {"date": "2026-12-20", "source": "synkad FAQPage strukturerad data och vanliga frågor"},
   "/longevity-resor": {"date": "2026-12-20", "source": "synkad FAQPage strukturerad data och vanliga frågor"},
   "/butik": {"date": "2026-12-20", "source": "synkad FAQPage strukturerad data och vanliga frågor"},

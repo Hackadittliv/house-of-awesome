@@ -31,7 +31,8 @@ export function ReferralLink({ href, ...props }: AnchorProps) {
 export function ReferralAnchor({ href, ...props }: AnchorProps) {
   const code = useReferralCode();
   const privateDocument = usePrivateDocument();
-  return <a {...props} href={referralHref(href, code)} referrerPolicy={code || privateDocument ? "no-referrer" : props.referrerPolicy} />;
+  const omitReferrer = code || privateDocument || href.startsWith(LIA_ORIGIN + "/auth?");
+  return <a {...props} href={referralHref(href, code)} referrerPolicy={omitReferrer ? "no-referrer" : props.referrerPolicy} />;
 }
 
 export function ReferralAccountLink() {

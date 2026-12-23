@@ -81,7 +81,7 @@ export const offerGroup = getOfferGroup();
 export function getMainMenu(published: boolean = LONGEVITY_PUBLISHED): (MenuEntry | MenuGroup)[] {
   return [
     { href: "/behovsanalys", label: "Behovsanalys" },
-    { href: "/medlemskap#medlemskap", label: "Medlemskap" },
+    { href: "/medlemskap", label: "Medlemskap" },
     getOfferGroup(published),
     {
       href: "/longevity-resor",
