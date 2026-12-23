@@ -86,7 +86,7 @@
     {
       "id": "medlemskap-introduktion",
       "question": "Vad krävs för att få digital nyckel och boka obemannade pass?",
-      "answer": "För tillträde dygnet runt krävs ett betalt medlemskap, en kostnadsfri grundintroduktion godkänd av personalen och en aktiverad digital nyckel. För att boka Celloxy på egen hand behövs dessutom ett godkänt körkort för Celloxy för 999 kr inklusive en behandling med terapeut."
+      "answer": "Efter betalning bokar du själv en kostnadsfri grundintroduktion. Personalen godkänner vilken utrustning du får använda. För tillträde dygnet runt krävs betalt medlemskap, godkänd grundintroduktion och en separat aktiverad digital nyckel. För att boka Celloxy på egen hand behövs dessutom ett godkänt körkort för Celloxy för 999 kr inklusive en behandling med terapeut."
     }
   ],
   "om": [
@@ -222,7 +222,7 @@
     {
       "id": "klinik-status",
       "question": "När öppnar de obemannade klinikerna och vad gäller i dag?",
-      "answer": "Appen och de separata obemannade klinikerna är under planering och kommer snart. Du kan läsa om medlemskapen för huset i Stora Höga på vår medlemssida."
+      "answer": "Appen och de separata obemannade klinikerna är under planering. På medlemssidan för huset i Stora Höga kan du jämföra medlemskap och logga in hos Life Is Awesome."
     }
   ],
   "event-och-lokaler": [
