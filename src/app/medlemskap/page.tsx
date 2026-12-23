@@ -31,6 +31,18 @@ export default function Page() {
         <CtaLink href="#medlemspriser" variant="secondary">Se medlemspriser</CtaLink>
         <CtaLink href={new URL("/auth?next=%2Fmedlem", site.operator.url).href} variant="secondary">Logga in som medlem</CtaLink>
       </Hero>
+      {!live && (
+        <aside className="mx-auto max-w-2xl px-4 pb-8 text-center">
+          <h2 className="font-semibold">Har du fått en inbjudan?</h2>
+          <p className="mt-2 text-sm text-hoa-ink-muted">
+            Din inbjudan är knuten till ditt verifierade konto hos Life Is Awesome.
+            Om du köper ett medlemskap betalar du månadsvis i minst sex månader.
+          </p>
+          <CtaLink href={new URL("/auth?next=%2Fmedlem%3Finbjudan%3D247", site.operator.url).href} variant="ghost">
+            Logga in som inbjuden
+          </CtaLink>
+        </aside>
+      )}
       <Section id="medlemskap" title="Vilket medlemskap passar dig?" lead="Vid köp gäller sex månaders bindningstid och automatisk månadsbetalning. Medlemskapet fortsätter månadsvis tills du säger upp det. Alla priser inkluderar 25 % moms." band>
         <Grid cols={2}>
           {getMemberships().map((plan) => (

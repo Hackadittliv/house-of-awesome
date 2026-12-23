@@ -7,5 +7,5 @@ export function liveSales247() {
 export function membershipStatus() {
   return liveSales247()
     ? "Välj medlemskap och logga in hos Life Is Awesome för att se om du kan gå vidare till köp."
-    : "Försäljningen har ännu inte öppnat. Du kan anmäla intresse hos Life Is Awesome kostnadsfritt och utan bindning.";
+    : "Försäljningen har ännu inte öppnat för alla. Du kan anmäla intresse hos Life Is Awesome kostnadsfritt och utan bindning.";
 }

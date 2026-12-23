@@ -12,12 +12,14 @@ vi.mock("@/lib/reach-status", () => ({
 }));
 
 (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+const invitationUrl = "https://lifeisawesome.se/auth?next=%2Fmedlem%3Finbjudan%3D247";
+
 afterEach(() => {
   vi.unstubAllEnvs();
   window.history.replaceState({}, "", "/");
 });
 
-it.each(["enabled", "true", "ENABLED", "enabled ", ""])("visar bara vägen till medlemsval för exakt säljsignal (%s)", async value => {
+it.each(["enabled", "true", "ENABLED", "enabled ", "", undefined])("öppnar medlemsval för alla bara vid exakt säljsignal (%s)", async value => {
   vi.stubEnv("VITE_LIA247_LIVE_SALES", value);
   const live = value === "enabled";
   const page = document.createElement("main");
@@ -25,12 +27,26 @@ it.each(["enabled", "true", "ENABLED", "enabled ", ""])("visar bara vägen till 
   const text = page.textContent!;
   expect(text).toContain("666 kr under sex månader");
   expect(text).toContain("8 664 kr under sex månader");
-  expect(text.includes("Försäljningen har ännu inte öppnat")).toBe(!live);
+  expect(text.includes("Försäljningen har ännu inte öppnat för alla")).toBe(!live);
+  expect(page.querySelectorAll('a[href*="inbjudan"]')).toHaveLength(live ? 0 : 1);
+  expect(text.includes("Logga in som inbjuden")).toBe(!live);
   expect(text).toContain(live ? "Välj All inclusive" : "Anmäl intresse för All inclusive");
+  expect(text).not.toContain(live ? "Anmäl intresse för" : "Välj All inclusive");
   expect(page.querySelector('a[href="https://lifeisawesome.se/auth?next=%2Fboka"]')).not.toBeNull();
   expect(page.querySelector('a[href="https://lifeisawesome.se/villkor#medlemskap-247"]')).not.toBeNull();
   expect(page.querySelector('form, a[href*="stripe.com"]')).toBeNull();
-  expect((await getLlms().text()).includes("Försäljningen har ännu inte öppnat")).toBe(!live);
+  expect((await getLlms().text()).includes("Försäljningen har ännu inte öppnat för alla")).toBe(!live);
+});
+
+it("visar inbjudan till betalt medlemskap separat från den kostnadsfria intresseanmälan", () => {
+  vi.stubEnv("VITE_LIA247_LIVE_SALES", undefined);
+  const page = document.createElement("main");
+  page.innerHTML = renderToStaticMarkup(createElement(MedlemskapPage));
+  const invitation = page.querySelector(`a[href="${invitationUrl}"]`)?.closest("aside");
+  expect(invitation?.textContent).toContain("ditt verifierade konto hos Life Is Awesome");
+  expect(invitation?.textContent).toContain("betalar du månadsvis i minst sex månader");
+  expect(page.textContent).toContain("kostnadsfritt och utan bindning");
+  expect(page.querySelectorAll('#medlemskap a[href*="medlem?plan="]')).toHaveLength(2);
 });
 
 function expectStaffedDiscount(text: string) {
@@ -60,6 +76,7 @@ it.each([
   ["?ref=INVALID", null],
   ["", null],
 ])("väljer plan hos LIA och behåller en giltig tipskod från %s", async (search, code) => {
+  vi.stubEnv("VITE_LIA247_LIVE_SALES", "");
   window.history.replaceState({}, "", "/medlemskap" + search);
   const container = document.createElement("main");
   const root = createRoot(container);
@@ -79,6 +96,8 @@ it.each([
     }
     const login = Array.from(container.querySelectorAll("a")).find(link => link.textContent === "Logga in som medlem");
     expect(login?.href).toBe("https://lifeisawesome.se/auth?next=%2Fmedlem");
+    const invitation = Array.from(container.querySelectorAll("a")).find(link => link.textContent === "Logga in som inbjuden");
+    expect(invitation?.href).toBe(invitationUrl);
     const terms = container.textContent ?? "";
     for (const phrase of ["Försäljningen har ännu inte öppnat", "kostnadsfritt och utan bindning", "111 kr/mån", "1 444 kr/mån", "sex månaders bindningstid", "25 % moms", "999 kr", "4 444 kr", "155 kr", "333 kr", "555 kr", "24 timmar", "Celloxy ingår inte", "ingen separat bokning"]) {
       expect(terms).toContain(phrase);
@@ -90,6 +109,7 @@ it.each([
 });
 
 it("publicerar samma medlemskap och bindningstid i sajtens textkatalog", async () => {
+  vi.stubEnv("VITE_LIA247_LIVE_SALES", "");
   const catalog = (await getLlms().text()).split("## Medlemskap")[1].split("## Sidor")[0];
   expect(catalog).toContain("Försäljningen har ännu inte öppnat");
   expect(catalog).toContain("6 månaders bindningstid");
