@@ -7,6 +7,7 @@ import { CancelLinkForwarder } from "@/components/booking/CancelLinkForwarder";
 import { ANNE_BOOKING_URL, anneRequestDetail } from "@/lib/anne";
 import { bookingEnabled } from "@/lib/booking/config";
 import { bookingCopy as t } from "@/lib/booking/copy";
+import { massage } from "@/lib/booking/massage";
 import { optionDetail } from "@/lib/booking/offer-line";
 import { formatDuration, getBookableServices, getInquiryServices } from "@/lib/content";
 import { longevity } from "@/lib/longevity-content";
@@ -55,6 +56,7 @@ export default function BookingIndexPage() {
       detail: inquiryDetail(service),
     })),
     ...personRequests,
+    { id: massage.slug, name: massage.name, href: massage.path, detail: "Fråga om pris och tid" },
   ];
 
   return (
@@ -72,6 +74,11 @@ export default function BookingIndexPage() {
             <h2 id="bookable" className="text-2xl text-hoa-ink">
               {t.listBookableHeading}
             </h2>
+            <p id="presentkort" className="max-w-3xl scroll-mt-32 text-hoa-ink-muted">
+              <strong className="text-hoa-ink">Har du presentkort?</strong> Välj en tjänst med betalning online och en ledig tid.
+              Ange koden före betalning. Pengar som blir över finns kvar på presentkortet.
+              Kostar besöket mer betalar du mellanskillnaden med kort.
+            </p>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {bookable.map((service) => (
                 <li key={service.slug}>
