@@ -1,10 +1,12 @@
 import { Container } from "@/components/Container";
+import { CtaLink } from "@/components/CtaLink";
 import { Disclaimer } from "@/components/Disclaimer";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Section, gridGap } from "@/components/v2/ui";
+import { massage } from "@/lib/booking/massage";
 import { getBookableServices, getInquiryServices } from "@/lib/content";
 import { fitStyle } from "@/lib/heading";
 import { getPageFaqs } from "@/lib/page-faqs";
@@ -53,6 +55,11 @@ export default function TjansterPage() {
           </div>
         </section>
 
+        <section aria-labelledby="massage" className="@container mt-14 space-y-4 md:mt-16">
+          <h2 id="massage" className="hoa-h2 text-hoa-ink" style={fitStyle(massage.name)}>{massage.name}</h2>
+          <p className="text-hoa-ink-muted">{massage.lead}</p>
+          <CtaLink href={massage.path} size="sm">{massage.link}</CtaLink>
+        </section>
         <section aria-labelledby="efter-forfragan" className="@container mt-14 md:mt-16">
           <h2 id="efter-forfragan" className="hoa-h2 text-hoa-ink" style={fitStyle(inquiryTitle)}>
             {inquiryTitle}

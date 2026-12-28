@@ -31,6 +31,9 @@ const fields = [
 
 const query = new URLSearchParams({
   select: fields.join(","),
+  // /boka/massage kontrollerar HOA:s egen klinik vid sidbesöket. Den får
+  // aldrig dubbleras i LIA-katalogen eller öppnas av en gammal prisrad.
+  slug: "neq.massage",
   is_active: "eq.true",
   is_public: "eq.true",
   order: "sort_order",

@@ -143,7 +143,10 @@ describe("personförfrågningar på /boka", () => {
     const lastCatalog = anchors.findLastIndex((anchor) => anchor.includes("/boka/forfragan?tjanst=") && !anchor.includes("anne-wevers"));
 
     expect(lastCatalog).toBe(getInquiryServices().length - 1);
-    expect(anchors).toHaveLength(getInquiryServices().length + people.length);
+    expect(anchors).toHaveLength(getInquiryServices().length + people.length + 1);
+    expect(anchors.at(-1)).toContain('href="/boka/massage"');
+    expect(anchors.at(-1)).toContain("Fråga om pris och tid");
+    expect(bookable).not.toContain('href="/boka/massage"');
     getInquiryServices().forEach((service, index) => {
       const facts = [formatDuration(service), service.priceLabel].filter(Boolean).join(" · ");
       expect(anchors[index]).toContain(`href="/boka/forfragan?tjanst=${service.slug}"`);

@@ -10,6 +10,7 @@ import { Field, Notice, PrivacyText, inputClass, primaryButtonClass } from "@/co
 import { BookingApiError, requestConsultation, type RequestRoute } from "@/lib/booking/api";
 import { bookingCopy as t } from "@/lib/booking/copy";
 import { interestFor, utmFrom } from "@/lib/booking/format";
+import { massage } from "@/lib/booking/massage";
 
 type Props = {
   serviceSlug: string | null;
@@ -92,7 +93,11 @@ export function RequestFields({ serviceSlug, serviceName, route, options, accoun
       </div>
       <Field label={t.email} name="email" readOnly={!!account} type="email" required autoComplete="email" maxLength={255} value={email} onChange={setEmail} />
       <Field label={t.phone} name="phone" type="tel" required autoComplete="tel" maxLength={40} value={phone} onChange={setPhone} />
-      <Field label={t.message} name="message" multiline maxLength={1800} value={message} onChange={setMessage} />
+      {serviceSlug === massage.slug ? (
+        <p className="text-sm text-hoa-ink-muted">{t.massagePrivacy}</p>
+      ) : (
+        <Field label={t.message} name="message" multiline maxLength={1800} value={message} onChange={setMessage} />
+      )}
       <div aria-hidden="true" className="hidden">
         <label>
           Lämna tomt

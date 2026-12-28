@@ -2,6 +2,7 @@ import { CtaLink } from "@/components/CtaLink";
 import { FaqSection } from "@/components/FaqSection";
 import { Avatar, Card, Grid, Hero, Section, Soon } from "@/components/v2/ui";
 import { SHORT_CALL_SLUG, bookingUrl, inquiryUrl } from "@/lib/links";
+import { massage } from "@/lib/booking/massage";
 import { getPageFaqs } from "@/lib/page-faqs";
 import { PORTRAITS } from "@/lib/people";
 import { practitioners } from "@/lib/practitioners";
@@ -10,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Behandlingar & samtal",
-  description: "Healing, coachning, vägledning, traumaterapi och samtal i House of Awesome.",
+  description: "Massage, healing, coachning, vägledning, traumaterapi och samtal i House of Awesome.",
   path: "/behandlingar-och-samtal",
 });
 
@@ -27,11 +28,14 @@ export default function Page() {
   const book = bookingUrl(SHORT_CALL_SLUG, "beh_samtal");
   return (
     <>
-      <Hero eyebrow="Behandlingar & samtal" title="För kropp och sinne" lead="Healing, bioresonans, coachning och samtal.">
+      <Hero eyebrow="Behandlingar & samtal" title="För kropp och sinne" lead="Massage, healing, bioresonans, coachning och samtal.">
         <CtaLink href={bookingUrl(null, "beh_hero")}>Boka behandling eller samtal</CtaLink>
       </Hero>
       <Section>
         <Grid>
+          <Card id="massage" label="Kropp" title={massage.name} text={massage.lead}>
+            <CtaLink href={massage.path} size="sm" className="mt-auto w-fit">{massage.link}</CtaLink>
+          </Card>
           <Card id="healing" label="Energi" title="Healing" text="Energimedicinsk healingterapi (EMHT) med Rebecca Gustafsson, på plats eller på distans.">
             <ul className="space-y-1 text-sm text-hoa-ink">
               {REBECCA.options.map((o) => (

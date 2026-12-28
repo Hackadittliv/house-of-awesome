@@ -1,5 +1,6 @@
 import { customerToken, type CustomerAccount } from "@/lib/booking/customer-account";
 import { validGiftCode } from "@/lib/booking/gift-card";
+import { canBookMassage, massage, massageClinic } from "@/lib/booking/massage";
 import { BOOKING_SITE, PRIVACY_NOTICE_VERSION, liaSupabaseAnonKey, liaSupabaseUrl } from "@/lib/booking/config";
 import { referralBody } from "@/lib/referral";
 import { giftCardCheckoutPayload, readGiftCardReceipt, type GiftCardReceipt } from "@/lib/giftcard/giftcard";
@@ -12,6 +13,7 @@ export type EventTypeInfo = {
   price_label_sv: string | null;
   location_type: "meet" | "phone" | "in_person";
   requires_payment: boolean;
+  payment_mode?: "free" | "on_site" | "online" | null;
   price_id: string | null;
   phone_required: boolean;
 };
@@ -56,14 +58,19 @@ export async function getAvailability(slug: string, fromDate: string, toDate: st
   try {
     const data = await callFunction<{ event_type: EventTypeInfo; slots: Slot[] }>("get-availability", {
       event_type_slug: slug,
+      ...massageClinic(slug),
       from_date: fromDate,
       to_date: toDate,
     });
+    if (slug === massage.slug && (!canBookMassage(data?.event_type) || !Array.isArray(data.slots) ||
+      data.slots.some(slot => !(Date.parse(slot?.end) > Date.parse(slot?.start))))) {
+      return { kind: "request_only" };
+    }
     return { kind: "slots", eventType: data.event_type, slots: data.slots };
   } catch (error) {
     // 404: tjänsten är inte publik för direktbokning (t.ex. inquiry_only).
     // 409: direktbokning stängd eller sessionen tillfälligt endast via förfrågan.
-    if (error instanceof BookingApiError && (error.status === 404 || error.status === 409)) {
+    if (slug === massage.slug || (error instanceof BookingApiError && (error.status === 404 || error.status === 409))) {
       return { kind: "request_only" };
     }
     throw error;
@@ -96,6 +103,7 @@ export type BookingResult = {
 export function createBooking(input: BookingInput): Promise<BookingResult> {
   return callFunction<BookingResult>("create-booking", {
     event_type_slug: input.eventTypeSlug,
+    ...massageClinic(input.eventTypeSlug),
     start_at: input.startAt,
     guest_name: input.name,
     guest_email: input.email,

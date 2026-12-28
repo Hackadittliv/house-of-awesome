@@ -6,6 +6,7 @@ import { BookingGiftField, type BookingGiftState } from "@/components/booking/Bo
 import { EmbeddedCheckout } from "@/components/booking/EmbeddedCheckout";
 import { RequestFields } from "@/components/booking/RequestForm";
 import { SellerNote } from "@/components/SellerNote";
+import { ReferralLink } from "@/components/ReferralLink";
 import { Field, Notice, PrivacyText, primaryButtonClass, secondaryButtonClass } from "@/components/booking/fields";
 import {
   BookingApiError,
@@ -20,6 +21,7 @@ import { bookingCopy as t } from "@/lib/booking/copy";
 import { addDays, formatDateTime, formatDayLabel, formatTime, groupSlotsByDay, stockholmDate, utmFrom } from "@/lib/booking/format";
 import { saveConfirmation } from "@/lib/booking/confirmation";
 import { giftEstimate } from "@/lib/booking/gift-card";
+import { massage } from "@/lib/booking/massage";
 import { stripePublishableKey } from "@/lib/booking/config";
 import { CustomerAccountFlow } from "@/components/booking/CustomerAccountFlow";
 import type { CustomerAccount } from "@/lib/booking/customer-account";
@@ -91,6 +93,23 @@ function BookingFields({ slug, serviceName, healthDeclaration, account }: Props 
   if (availability === "error") return <Notice tone="error">{t.availabilityError}</Notice>;
   if (!availability) return <Notice>{t.loadingTimes}</Notice>;
 
+  const massageInquiry = slug === massage.slug ? (
+    <section aria-labelledby="massage-inquiry" className="space-y-5">
+      <h2 id="massage-inquiry" className="text-2xl text-hoa-ink">{t.massageInquiry}</h2>
+      <p className="text-hoa-ink-muted">{t.massageLead}</p>
+      <ReferralLink href="/boka#presentkort" className="block text-hoa-gold underline underline-offset-4">Se tjänster där du kan använda presentkort online</ReferralLink>
+      <RequestFields account={account} serviceSlug={slug} serviceName={serviceName} />
+    </section>
+  ) : null;
+  if (massageInquiry && (availability.kind === "request_only" || !stripePublishableKey)) {
+    return (
+      <div className="space-y-5">
+        {submitError && <Notice tone="error">{submitError}</Notice>}
+        {massageInquiry}
+      </div>
+    );
+  }
+
   if (availability.kind === "request_only") {
     return (
       <div className="space-y-6">
@@ -154,6 +173,15 @@ function BookingFields({ slug, serviceName, healthDeclaration, account }: Props 
           utm: utmFrom(window.location.search),
           ambassadorCode,
         });
+        // En ofullständig betalreservation får aldrig bli en gratis bekräftelse.
+        if ((slug === massage.slug || card || booking.requires_payment) &&
+          (booking.requires_payment !== true || typeof booking.booking_id !== "string" || !booking.booking_id.trim() ||
+            typeof booking.price_id !== "string" || !booking.price_id.trim() ||
+            (slug === massage.slug && booking.price_id !== massage.priceId))) {
+          if (slug === massage.slug) setLoaded({ key: requestKey, result: { kind: "request_only" } });
+          setSubmitError(slug === massage.slug ? t.massagePriceMissing : t.paymentUnavailable);
+          return;
+        }
         const requiresPayment = Boolean(booking.requires_payment && booking.price_id);
         saveConfirmation({
           bookingId: booking.booking_id,
@@ -268,7 +296,10 @@ function BookingFields({ slug, serviceName, healthDeclaration, account }: Props 
           </div>
 
           {days.size === 0 ? (
-            <Notice>{t.noTimesThisWeek}</Notice>
+            <>
+              <Notice>{t.noTimesThisWeek}</Notice>
+              {massageInquiry}
+            </>
           ) : (
             <>
               <div className="flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Dagar">
