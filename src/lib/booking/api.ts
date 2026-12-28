@@ -1,4 +1,5 @@
 import { customerToken, type CustomerAccount } from "@/lib/booking/customer-account";
+import { validGiftCode } from "@/lib/booking/gift-card";
 import { BOOKING_SITE, PRIVACY_NOTICE_VERSION, liaSupabaseAnonKey, liaSupabaseUrl } from "@/lib/booking/config";
 import { referralBody } from "@/lib/referral";
 import { giftCardCheckoutPayload, readGiftCardReceipt, type GiftCardReceipt } from "@/lib/giftcard/giftcard";
@@ -114,16 +115,26 @@ export async function createCheckout(args: {
   email: string;
   returnUrl: string;
   ambassadorCode?: string | null;
+  giftCardCode?: string;
 }): Promise<string> {
+  if (args.giftCardCode !== undefined && !validGiftCode(args.giftCardCode)) {
+    throw new BookingApiError(400, "Ogiltig presentkortskod");
+  }
   const data = await callFunction<{ clientSecret: string }>("create-checkout", {
     priceId: args.priceId,
     customerEmail: args.email,
     returnUrl: args.returnUrl,
     quantity: 1,
     requestId: crypto.randomUUID(),
-    metadata: { booking_id: args.bookingId },
+    metadata: {
+      booking_id: args.bookingId,
+      ...(args.giftCardCode ? { gift_card_code: args.giftCardCode } : {}),
+    },
     ...referralBody(args.ambassadorCode),
   }, customerToken(args.account, args.email));
+  if (typeof data?.clientSecret !== "string" || !data.clientSecret.trim()) {
+    throw new BookingApiError(502, "Saknar betalning");
+  }
   return data.clientSecret;
 }
 
