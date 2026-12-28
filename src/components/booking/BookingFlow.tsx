@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
+import { BookingGiftField, type BookingGiftState } from "@/components/booking/BookingGiftField";
 import { EmbeddedCheckout } from "@/components/booking/EmbeddedCheckout";
 import { RequestFields } from "@/components/booking/RequestForm";
 import { SellerNote } from "@/components/SellerNote";
@@ -18,6 +19,7 @@ import {
 import { bookingCopy as t } from "@/lib/booking/copy";
 import { addDays, formatDateTime, formatDayLabel, formatTime, groupSlotsByDay, stockholmDate, utmFrom } from "@/lib/booking/format";
 import { saveConfirmation } from "@/lib/booking/confirmation";
+import { giftEstimate } from "@/lib/booking/gift-card";
 import { stripePublishableKey } from "@/lib/booking/config";
 import { CustomerAccountFlow } from "@/components/booking/CustomerAccountFlow";
 import type { CustomerAccount } from "@/lib/booking/customer-account";
@@ -43,7 +45,7 @@ export function locationLabel(type: EventTypeInfo["location_type"]): string {
 }
 
 export function BookingFlow(props: Props) {
-  return <CustomerAccountFlow>{account => <BookingFields {...props} account={account} />}</CustomerAccountFlow>;
+  return <CustomerAccountFlow>{account => <BookingFields key={props.slug} {...props} account={account} />}</CustomerAccountFlow>;
 }
 
 function BookingFields({ slug, serviceName, healthDeclaration, account }: Props & { account: CustomerAccount | null }) {
@@ -57,6 +59,8 @@ function BookingFields({ slug, serviceName, healthDeclaration, account }: Props 
   const [email, setEmail] = useState(account?.email ?? "");
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
+  const [gift, setGift] = useState<BookingGiftState>({ input: "" });
+  const inFlight = useRef(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
@@ -110,16 +114,22 @@ function BookingFields({ slug, serviceName, healthDeclaration, account }: Props 
   }
 
   const { eventType, slots } = availability;
+  const card = eventType.requires_payment ? gift.card : undefined;
+  const estimate = giftEstimate(card, eventType.price_label_sv);
+  const giftBlocked = eventType.requires_payment && Boolean((gift.input.trim() && !card) || estimate?.belowMinimum);
   const days = groupSlotsByDay(slots);
   const daySlots = selectedDay ? days.get(selectedDay) ?? [] : [];
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (!slot) return;
+    if (!slot || inFlight.current || giftBlocked) return;
+    inFlight.current = true;
     setSubmitting(true);
     setSubmitError(null);
     let phase: "booking" | "checkout" = "booking";
-    const guestEmail = email.trim();
+    // Den stängda kassan kan redan hålla saldot. Återuppta samma reservation
+    // med dess köpare och kod, utan en ny saldokontroll eller tidsbokning.
+    const guestEmail = step === "pay" && pendingPayment ? pendingPayment.email : email.trim();
     try {
       // Ett nytt försök efter misslyckad betalstart återanvänder den egna reservationen,
       // annars blockerar den egna hållningen tiden.
@@ -170,6 +180,7 @@ function BookingFields({ slug, serviceName, healthDeclaration, account }: Props 
         account,
         bookingId,
         priceId,
+        giftCardCode: card?.code,
         ambassadorCode,
         email: guestEmail,
         returnUrl: `${window.location.origin}/boka/tack?session_id={CHECKOUT_SESSION_ID}`,
@@ -177,7 +188,17 @@ function BookingFields({ slug, serviceName, healthDeclaration, account }: Props 
       setClientSecret(secret);
       setStep("pay");
     } catch (error) {
-      if (phase === "checkout") {
+      if (phase === "checkout" && card && error instanceof BookingApiError && /presentkort/i.test(error.message)) {
+        setGift({ input: card.code, error: /3 kr/.test(error.message) ? t.giftMinimum : t.giftRejected });
+        setStep("form");
+      } else if (phase === "checkout" && error instanceof BookingApiError && error.message === "Booking is not eligible for this checkout") {
+        setPendingPayment(null);
+        setGift({ input: "" });
+        setSubmitError(t.reservationExpired);
+        setSlot(null);
+        setStep("pick");
+        setReloadKey((key) => key + 1);
+      } else if (phase === "checkout") {
         setSubmitError(t.paymentUnavailable);
       } else if (error instanceof BookingApiError && error.status === 409) {
         setSubmitError(t.slotTaken);
@@ -190,6 +211,7 @@ function BookingFields({ slug, serviceName, healthDeclaration, account }: Props 
         setSubmitError(t.bookingError);
       }
     } finally {
+      inFlight.current = false;
       setSubmitting(false);
     }
   }
@@ -216,7 +238,7 @@ function BookingFields({ slug, serviceName, healthDeclaration, account }: Props 
       </dl>
 
       {healthDeclaration ? <Notice>{t.healthDeclarationNote}</Notice> : null}
-      {submitError ? <Notice tone="error">{submitError}</Notice> : null}
+      {step === "pick" && submitError ? <Notice tone="error">{submitError}</Notice> : null}
 
       {step === "pick" ? (
         <section aria-labelledby="pick-time" className="space-y-5">
@@ -298,7 +320,10 @@ function BookingFields({ slug, serviceName, healthDeclaration, account }: Props 
               <span className="text-sm text-hoa-ink-muted">{t.selected}: </span>
               <span className="inline-block first-letter:uppercase">{formatDateTime(slot.start)}</span>
             </p>
-            <button type="button" className="text-sm text-hoa-gold underline-offset-4 hover:underline" onClick={() => setStep("pick")}>
+            <button type="button" disabled={submitting} className="text-sm text-hoa-gold underline-offset-4 hover:underline" onClick={() => {
+              setGift({ input: "" });
+              setStep("pick");
+            }}>
               {t.change}
             </button>
           </div>
@@ -320,19 +345,43 @@ function BookingFields({ slug, serviceName, healthDeclaration, account }: Props 
           <Field label={t.notes} name="notes" multiline maxLength={2000} value={notes} onChange={setNotes} />
           <PrivacyText text={t.bookingPrivacy} linkLabel={t.privacyLink} />
           {reach.field}
-          <button type="submit" className={primaryButtonClass} disabled={submitting}>
-            {submitting ? t.submitting : eventType.requires_payment ? t.bookPaid : t.bookFree}
+          {eventType.requires_payment && (
+            <BookingGiftField value={gift} estimate={estimate} disabled={submitting} onChange={next => {
+              setSubmitError(null);
+              setGift(next);
+            }} />
+          )}
+          {submitError ? <Notice tone="error">{submitError}</Notice> : null}
+          <button type="submit" className={primaryButtonClass} disabled={submitting || giftBlocked}>
+            {submitting ? t.submitting : card ? t.giftContinue : eventType.requires_payment ? t.bookPaid : t.bookFree}
           </button>
         </form>
       ) : null}
 
-      {step === "pay" && clientSecret ? (
+      {step === "pay" && (clientSecret || (card && pendingPayment)) ? (
         <section aria-labelledby="payment" className="space-y-4">
           <h2 id="payment" className="text-2xl text-hoa-ink">
             {t.paymentTitle}
           </h2>
-          <p className="text-sm text-hoa-ink-muted">{t.paymentLead}</p>
-          <EmbeddedCheckout clientSecret={clientSecret} />
+          {clientSecret ? (
+            <>
+              <p className="text-sm text-hoa-ink-muted">{t.paymentLead}</p>
+              {card && pendingPayment && (
+                <button type="button" className={secondaryButtonClass} onClick={() => setClientSecret(null)}>
+                  {t.giftClose}
+                </button>
+              )}
+              <EmbeddedCheckout clientSecret={clientSecret} />
+            </>
+          ) : (
+            <>
+              <Notice>{t.giftPaused}</Notice>
+              {submitError && <Notice tone="error">{submitError}</Notice>}
+              <button type="button" className={primaryButtonClass} onClick={submit} disabled={submitting}>
+                {submitting ? t.submitting : t.giftResume}
+              </button>
+            </>
+          )}
           <SellerNote />
         </section>
       ) : null}
