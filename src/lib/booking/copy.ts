@@ -20,7 +20,7 @@ export const bookingCopy = {
   requestOnlyLead: "Skicka en förfrågan så hör vi av oss inom 24 timmar med förslag på tid.",
   massageInquiry: "Förfrågan om massage",
   massageLead: "Lämna dina kontaktuppgifter så hör vi av oss. Vi kommer överens om pris, längd och tid innan du bokar.",
-  massagePrivacy: "Förfrågan är kostnadsfri. Skicka aldrig presentkortskod eller kortuppgifter via mejl.",
+  massagePrivacy: "Förfrågan är kostnadsfri. Säg gärna att du har presentkort när vi hör av oss. Skicka aldrig presentkortskod eller kortuppgifter via mejl.",
   massageUnavailable: "Ring oss så kommer vi överens om pris, längd och tid för din massage.",
   massagePriceMissing: "Vi kunde inte bekräfta priset för din massage. Kontakta oss innan du bokar igen.",
   availabilityError: "Vi kunde inte hämta lediga tider just nu. Försök igen om en stund eller kontakta oss.",
