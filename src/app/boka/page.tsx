@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { WalletLink } from "@/components/WalletLink";
 import { BookingUnavailable } from "@/components/booking/BookingUnavailable";
 import { CancelLinkForwarder } from "@/components/booking/CancelLinkForwarder";
+import { AgreedActivity } from "@/components/giftcard/AgreedActivity";
 import { ANNE_BOOKING_URL, anneRequestDetail } from "@/lib/anne";
 import { bookingEnabled } from "@/lib/booking/config";
 import { bookingCopy as t } from "@/lib/booking/copy";
@@ -70,6 +71,9 @@ export default function BookingIndexPage() {
           <p className="font-medium text-hoa-ink">Logga in hos Life Is Awesome. Du behöver inget 24/7-medlemskap.</p>
           <p>
             Se saldot på presentkort som är kopplade till ditt konto och vilka aktiviteter dina personliga klipp gäller för.
+            Varje klipp gäller bara för dig och den angivna aktiviteten. Klippen fungerar inte som ett fritt saldo.
+          </p>
+          <p>
             Som hälsoambassadör ser du din godkända Awesome-kredit separat.
           </p>
         </div>
@@ -86,11 +90,14 @@ export default function BookingIndexPage() {
             <h2 id="bookable" className="text-2xl text-hoa-ink">
               {t.listBookableHeading}
             </h2>
-            <p id="presentkort" className="max-w-3xl scroll-mt-32 text-hoa-ink-muted">
-              <strong className="text-hoa-ink">Har du presentkort?</strong> Välj en tjänst med betalning online och en ledig tid.
-              Ange koden före betalning. Pengar som blir över finns kvar på presentkortet.
-              Kostar besöket mer betalar du mellanskillnaden med kort.
-            </p>
+            <div id="presentkort" className="max-w-3xl scroll-mt-32 space-y-3 text-hoa-ink-muted">
+              <p>
+                <strong className="text-hoa-ink">Ditt presentkort gäller hos Life Is Awesome.</strong> Välj en tjänst med betalning online och en ledig tid.
+                Ange koden före betalning. Pengar som blir över finns kvar på presentkortet.
+                Kostar besöket mer betalar du mellanskillnaden med kort.
+              </p>
+              <AgreedActivity />
+            </div>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {bookable.map((service) => (
                 <li key={service.slug}>

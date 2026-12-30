@@ -9,10 +9,12 @@ import { BookingUnavailable } from "@/components/booking/BookingUnavailable";
 import { RequestForm } from "@/components/booking/RequestForm";
 import { bookingEnabled } from "@/lib/booking/config";
 import { bookingCopy as t } from "@/lib/booking/copy";
-import { getService, getServices } from "@/lib/content";
+import { getService, getServices, servicesSnapshot } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
+
+const personalPassServices = new Set(["ewot-15", "ihht-50", "redlight-20", "hbot-60", "hbot-80", "coaching-45"]);
 
 export function generateStaticParams() {
   return getServices().map((service) => ({ slug: service.slug }));
@@ -33,6 +35,8 @@ export default async function BookServicePage({ params }: PageProps<"/boka/[slug
   const { slug } = await params;
   const service = getService(slug);
   if (!service) notFound();
+  const showPersonalPass = service.bookable && personalPassServices.has(slug)
+    && servicesSnapshot.services.some((event) => event.slug === slug && event.requires_payment);
 
   return (
     <Container className="py-16 md:py-24">
@@ -48,9 +52,10 @@ export default async function BookServicePage({ params }: PageProps<"/boka/[slug
           <p className="text-lg leading-relaxed text-hoa-ink-muted">{service.lead}</p>
         </header>
 
-        {service.slug === "ewot-15" && (
-          <p className="text-sm text-hoa-ink-muted">
-            Har du redan ett personligt klipp för EWOT? Öppna <WalletLink className="font-semibold underline" /> hos Life Is Awesome och välj Boka tid på ditt kort.
+        {showPersonalPass && (
+          <p className="text-sm leading-relaxed text-hoa-ink-muted">
+            Har du redan ett personligt klipp för just den här aktiviteten på {service.durationMinutes} minuter?
+            Öppna <WalletLink className="font-semibold underline" /> hos Life Is Awesome och välj <strong>Boka tid</strong> på rätt kort.
           </p>
         )}
         {!bookingEnabled ? (

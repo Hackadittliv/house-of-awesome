@@ -3,14 +3,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 import { findCopyViolations } from "../scripts/copy-rules.mjs";
+import BookServicePage from "@/app/boka/[slug]/page";
 import BookingIndexPage from "@/app/boka/page";
+import ShopPage from "@/app/butik/page";
 import { ANNE_BOOKING_URL, anneRequestDetail } from "@/lib/anne";
 import { bookingCopy } from "@/lib/booking/copy";
 import { addDays, groupSlotsByDay, interestFor, stockholmDate, utmFrom } from "@/lib/booking/format";
 import { optionDetail } from "@/lib/booking/offer-line";
 import { formatDuration, getBookableServices, getInquiryServices } from "@/lib/content";
 import { longevity } from "@/lib/longevity-content";
-import { bookingUrl, inquiryUrl, liaBookingUrl } from "@/lib/links";
+import { bookingUrl, inquiryUrl, liaBookingUrl, telUrl } from "@/lib/links";
 import { REBECCA } from "@/lib/rebecca";
 
 vi.mock("next/navigation", () => ({
@@ -35,13 +37,55 @@ describe("bokningstexter", () => {
     expect(wallet).toContain("Du behöver inget 24/7-medlemskap");
     expect(wallet).toContain("presentkort som är kopplade till ditt konto");
     expect(wallet).toContain("vilka aktiviteter dina personliga klipp gäller för");
+    expect(wallet).toContain("Varje klipp gäller bara för dig och den angivna aktiviteten");
+    expect(wallet).toContain("inte som ett fritt saldo");
     expect(wallet).toContain("godkända Awesome-kredit separat");
     expect(wallet).not.toMatch(/Epassi|Swish|massage|checkout|\?plan=/i);
+  });
+
+  it("visar hur kunden använder presentkort för en avtalad aktivitet hos LIA", () => {
+    bookingConfig.enabled = true;
+    for (const component of [BookingIndexPage, ShopPage]) {
+      const html = renderToStaticMarkup(createElement(component));
+      expect(html).toContain("gäller hos Life Is Awesome");
+      expect(html).toContain("avtalad aktivitet när Life Is Awesome AB är säljare");
+      expect(html).toContain(`href="${telUrl()}"`);
+      expect(html).toContain("säg att du har presentkort");
+      expect(html).toContain("Skicka inte koden");
+    }
   });
 
   it.each(Object.entries(bookingCopy))("%s följer copy-reglerna", (_key, text) => {
     expect(findCopyViolations(text)).toEqual([]);
   });
+});
+
+describe("personliga klipp på tjänstens bokningssida", () => {
+  async function renderService(slug: string) {
+    bookingConfig.enabled = true;
+    return renderToStaticMarkup(await BookServicePage({
+      params: Promise.resolve({ slug }),
+      searchParams: Promise.resolve({}),
+    }));
+  }
+
+  it.each(["ewot-15", "ihht-50", "redlight-20", "hbot-60", "hbot-80", "coaching-45"])(
+    "hänvisar till befintligt klipp för rätt aktivitet och längd på %s", async (slug) => {
+      const html = await renderService(slug);
+      expect(html).toContain(`Har du redan ett personligt klipp för just den här aktiviteten på ${slug.split("-")[1]} minuter?`);
+      expect(html).toContain('href="https://lifeisawesome.se/min-planbok"');
+      expect(html).toContain("Boka tid");
+      expect(html).not.toMatch(/Epassi/i);
+    },
+  );
+
+  it.each(["forsta-halsosamtal", ...getInquiryServices().map((service) => service.slug)])(
+    "erbjuder inget klipp för %s", async (slug) => {
+      const html = await renderService(slug);
+      expect(html).not.toContain("personligt klipp");
+      expect(html).not.toContain('href="https://lifeisawesome.se/min-planbok"');
+    },
+  );
 });
 
 describe("bokningslänkar när HOA-bokningen är på", () => {
