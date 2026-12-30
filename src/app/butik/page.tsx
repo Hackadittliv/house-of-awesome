@@ -1,5 +1,6 @@
 import { CtaLink } from "@/components/CtaLink";
 import { FaqSection } from "@/components/FaqSection";
+import { WalletLink } from "@/components/WalletLink";
 import { Card, Grid, Hero, Section, Soon } from "@/components/v2/ui";
 import { GiftCardForm } from "@/components/giftcard/GiftCardForm";
 import { b2bUrl } from "@/lib/links";
@@ -30,6 +31,9 @@ export default function Page() {
         <div className="mt-8 text-center"><Soon>Webbutiken kommer snart</Soon></div>
       </Section>
       <Section id="presentkort" eyebrow="Presentkort" title="Ge bort en upplevelse" lead="Välj belopp och betala direkt. Koden kommer via e-post." band>
+        <p className="mb-6 text-center text-sm">
+          Har du redan ett presentkort kopplat till ditt konto? Se saldot i <WalletLink />.
+        </p>
         <GiftCardForm />
       </Section>
       <FaqSection items={getPageFaqs("butik")} />

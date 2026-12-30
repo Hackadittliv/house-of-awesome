@@ -1,6 +1,7 @@
 import { ReferralLink as Link } from "@/components/ReferralLink";
 import { notFound } from "next/navigation";
 
+import { WalletLink } from "@/components/WalletLink";
 import { Container } from "@/components/Container";
 import { Eyebrow } from "@/components/Eyebrow";
 import { BookingFlow } from "@/components/booking/BookingFlow";
@@ -47,6 +48,11 @@ export default async function BookServicePage({ params }: PageProps<"/boka/[slug
           <p className="text-lg leading-relaxed text-hoa-ink-muted">{service.lead}</p>
         </header>
 
+        {service.slug === "ewot-15" && (
+          <p className="text-sm text-hoa-ink-muted">
+            Har du redan ett personligt klipp för EWOT? Öppna <WalletLink className="font-semibold underline" /> hos Life Is Awesome och välj Boka tid på ditt kort.
+          </p>
+        )}
         {!bookingEnabled ? (
           <BookingUnavailable slug={service.bookable ? service.slug : null} />
         ) : service.bookable ? (

@@ -27,6 +27,18 @@ vi.mock("@/lib/booking/config", async (importOriginal) => ({
 }));
 
 describe("bokningstexter", () => {
+  it.each([true, false])("förklarar plånboken oberoende av lokal bokning (%s)", (enabled) => {
+    bookingConfig.enabled = enabled;
+    const html = renderToStaticMarkup(createElement(BookingIndexPage));
+    const wallet = html.match(/<aside aria-label="Min plånbok"[^>]*>([\s\S]*?)<\/aside>/)?.[1];
+    expect(wallet).toContain('href="https://lifeisawesome.se/min-planbok"');
+    expect(wallet).toContain("Du behöver inget 24/7-medlemskap");
+    expect(wallet).toContain("presentkort som är kopplade till ditt konto");
+    expect(wallet).toContain("vilka aktiviteter dina personliga klipp gäller för");
+    expect(wallet).toContain("godkända Awesome-kredit separat");
+    expect(wallet).not.toMatch(/Epassi|Swish|massage|checkout|\?plan=/i);
+  });
+
   it.each(Object.entries(bookingCopy))("%s följer copy-reglerna", (_key, text) => {
     expect(findCopyViolations(text)).toEqual([]);
   });

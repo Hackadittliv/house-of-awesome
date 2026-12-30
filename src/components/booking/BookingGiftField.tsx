@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 
+import { WalletLink } from "@/components/WalletLink";
 import { inputClass, secondaryButtonClass } from "@/components/booking/fields";
 import { bookingCopy as t } from "@/lib/booking/copy";
 import { formatOre, giftEstimate, lookupBookingGiftCard, type BookingGiftCard } from "@/lib/booking/gift-card";
@@ -98,7 +99,9 @@ export function BookingGiftField({ value, estimate, disabled, onChange }: Props)
         </>
       ) : (
         <>
-          <p className="text-hoa-ink-muted">{t.giftIntro}</p>
+          <p className="text-hoa-ink-muted">
+            {t.giftIntro} Se saldot på dina kopplade presentkort i <WalletLink newTab />.
+          </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
             <label htmlFor="gift-code" className="min-w-0 flex-1 text-hoa-ink-muted">
               {t.giftLabel}

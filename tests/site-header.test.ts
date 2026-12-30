@@ -76,6 +76,20 @@ describe("Boka i mobilmenyn", () => {
     return [...scope.querySelectorAll("a")].find((anchor) => anchor.textContent?.trim() === "Boka");
   }
 
+  it("länkar till samma plånbok från huvudmenyn och först i mobilmenyn", async () => {
+    const { container, dialog } = await openMenu("https://lifeisawesome.se/boka");
+    const desktop = container.querySelector('nav[aria-label="Huvudmeny"] a[href*="min-planbok"]');
+    const mobile = dialog.querySelector<HTMLAnchorElement>("nav a");
+    for (const link of [desktop, mobile]) {
+      expect(link?.textContent).toBe("Min plånbok");
+      expect(link?.getAttribute("href")).toBe("https://lifeisawesome.se/min-planbok");
+      expect(link?.getAttribute("referrerpolicy")).toBe("no-referrer");
+    }
+    mobile!.addEventListener("click", event => event.preventDefault());
+    await act(async () => mobile!.click());
+    expect(document.getElementById("mobilmeny")).toBeNull();
+  });
+
   it("stänger menyn och länkar till bokningen även när man redan är där", async () => {
     const { dialog } = await openMenu("/boka");
     const booking = bookingLink(dialog);

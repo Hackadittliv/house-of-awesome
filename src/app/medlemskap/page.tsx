@@ -1,6 +1,7 @@
 import { Container } from "@/components/Container";
 import { CtaLink } from "@/components/CtaLink";
 import { FaqSection } from "@/components/FaqSection";
+import { WalletLink } from "@/components/WalletLink";
 import { Bullets, Card, Grid, Hero, Section, Steps } from "@/components/v2/ui";
 import { formatSek, getMemberships, memberPassPrices, site } from "@/lib/content";
 import { bookingUrl, membershipUrl } from "@/lib/links";
@@ -62,6 +63,7 @@ export default function Page() {
         <CtaLink href="#medlemspriser" variant="secondary">Se medlemspriser</CtaLink>
         <div className="flex flex-col items-center">
           <CtaLink href={new URL("/auth?next=%2Fmedlem", site.operator.url).href} variant="ghost">Logga in som medlem</CtaLink>
+          <WalletLink className="inline-flex min-h-11 items-center font-display text-sm font-medium" />
           {!live && <CtaLink href="#inbjudan" variant="ghost">Jag har en inbjudan</CtaLink>}
         </div>
       </Hero>
