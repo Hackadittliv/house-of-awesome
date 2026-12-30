@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { Container } from "@/components/Container";
 import { CtaLink } from "@/components/CtaLink";
 import { Logo, LogoMark } from "@/components/Logo";
+import { WalletLink } from "@/components/WalletLink";
 import type { MenuEntry, MenuGroup } from "@/lib/nav";
 
 function Plus({ open }: { open: boolean }) {
@@ -128,6 +129,7 @@ export function SiteHeader({ bookingHref, menu }: { bookingHref: string; menu: (
           <Link href="/om" className="inline-flex min-h-11 items-center text-sm font-medium text-hoa-ink hover:underline underline-offset-4">
             Om oss
           </Link>
+          <WalletLink onClick={close} className="inline-flex min-h-11 items-center whitespace-nowrap text-sm font-semibold text-hoa-ink hover:underline underline-offset-4" />
         </nav>
 
         <div className="hidden xl:block">
@@ -163,6 +165,9 @@ export function SiteHeader({ bookingHref, menu }: { bookingHref: string; menu: (
           </div>
           <nav aria-label="Mobilmeny" className="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
             <ul className="space-y-1">
+              <li>
+                <WalletLink onClick={close} className="inline-flex min-h-12 items-center text-lg font-semibold text-hoa-ink" />
+              </li>
               {menu.map((entry) =>
                 "items" in entry ? (
                   <MobileGroup key={entry.label} label={entry.label} items={entry.items} onNavigate={close} />

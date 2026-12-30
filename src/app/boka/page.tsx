@@ -2,6 +2,7 @@ import { ReferralLink as Link } from "@/components/ReferralLink";
 
 import { Container } from "@/components/Container";
 import { PageHeader } from "@/components/PageHeader";
+import { WalletLink } from "@/components/WalletLink";
 import { BookingUnavailable } from "@/components/booking/BookingUnavailable";
 import { CancelLinkForwarder } from "@/components/booking/CancelLinkForwarder";
 import { ANNE_BOOKING_URL, anneRequestDetail } from "@/lib/anne";
@@ -63,6 +64,17 @@ export default function BookingIndexPage() {
     <Container className="space-y-14 py-16 md:py-24">
       <CancelLinkForwarder />
       <PageHeader eyebrow="Bokning" title={t.listTitle} lead={t.listLead} />
+
+      <aside aria-label="Min plånbok" className="mx-auto flex max-w-3xl flex-col items-start gap-4 border-y border-hoa-line py-5 sm:flex-row sm:items-center sm:gap-6">
+        <div className="space-y-1 text-sm leading-relaxed text-hoa-ink-muted">
+          <p className="font-medium text-hoa-ink">Logga in hos Life Is Awesome. Du behöver inget 24/7-medlemskap.</p>
+          <p>
+            Se saldot på presentkort som är kopplade till ditt konto och vilka aktiviteter dina personliga klipp gäller för.
+            Som hälsoambassadör ser du din godkända Awesome-kredit separat.
+          </p>
+        </div>
+        <WalletLink className="inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-full border border-hoa-line px-6 font-display text-sm font-medium hover:bg-hoa-hover sm:w-auto" />
+      </aside>
 
       {!bookingEnabled ? (
         <div className="mx-auto max-w-2xl">

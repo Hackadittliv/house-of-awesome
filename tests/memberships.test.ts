@@ -31,6 +31,7 @@ it.each(["enabled", "invited", "true", "ENABLED", "enabled ", "", undefined])("�
   expect(text).toContain("666 kr under sex månader");
   expect(text).toContain("8 664 kr under sex månader");
   expect(text.includes("Försäljningen har ännu inte öppnat för alla")).toBe(!live);
+  expect(page.querySelector('a[href="https://lifeisawesome.se/min-planbok"]')?.textContent).toBe("Min plånbok");
   expect(page.querySelectorAll(`a[href="${invitationUrl}"]`)).toHaveLength(live ? 0 : 1);
   expect(page.querySelectorAll('a[href="#inbjudan"]')).toHaveLength(live ? 0 : 1);
   expect(page.querySelectorAll("#inbjudan")).toHaveLength(live ? 0 : 1);
@@ -128,6 +129,9 @@ it.each([
     expect(invitation?.href).toBe(invitationUrl);
     expect(invitation?.getAttribute("referrerpolicy")).toBe("no-referrer");
     expect(login?.getAttribute("referrerpolicy")).toBe("no-referrer");
+    const wallet = Array.from(container.querySelectorAll("a")).find(link => link.textContent === "Min plånbok");
+    expect(wallet?.href).toBe("https://lifeisawesome.se/min-planbok");
+    expect(wallet?.getAttribute("referrerpolicy")).toBe("no-referrer");
     const terms = container.textContent ?? "";
     for (const phrase of ["Försäljningen har ännu inte öppnat", "kostnadsfritt och utan bindning", "111 kr/mån", "1 444 kr/mån", "sex månaders bindningstid", "25 % moms", "999 kr", "4 444 kr", "155 kr", "333 kr", "555 kr", "24 timmar", "Celloxy ingår inte", "ingen separat bokning"]) {
       expect(terms).toContain(phrase);

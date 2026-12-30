@@ -2,6 +2,7 @@ import { ReferralAnchor, ReferralLink as Link } from "@/components/ReferralLink"
 
 import { Container } from "@/components/Container";
 import { LogoMark } from "@/components/Logo";
+import { WalletLink } from "@/components/WalletLink";
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import { formatAddress, site } from "@/lib/content";
 import { b2bUrl, mailtoUrl, telUrl } from "@/lib/links";
@@ -38,6 +39,7 @@ export function SiteFooter() {
         <nav aria-label="Utforska">
           <p className={head}>Utforska</p>
           <ul className="mt-2">
+            <li><WalletLink className={linkClass} /></li>
             <li><ReferralAnchor href="/behovsanalys" className={linkClass}>Behovsanalys</ReferralAnchor></li>
             <li><ReferralAnchor href={site.operator.url} className={linkClass}>Börja här</ReferralAnchor></li>
             <li><ReferralAnchor href={site.operator.url} className={linkClass}>Recept</ReferralAnchor></li>

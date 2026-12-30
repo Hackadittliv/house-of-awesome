@@ -91,6 +91,19 @@ async function submit() {
 }
 
 describe("presentkort i HOA:s bokningsflöde", () => {
+  it("öppnar plånboken i en ny flik utan att skicka med kod eller bokningsuppgifter", async () => {
+    await openBooking();
+    await fill("#gift-code", giftCode);
+    const wallet = container.querySelector<HTMLAnchorElement>('fieldset a[href*="min-planbok"]');
+    expect(wallet?.href).toBe("https://lifeisawesome.se/min-planbok");
+    expect(wallet?.target).toBe("_blank");
+    expect(wallet?.rel).toContain("noopener");
+    expect(wallet?.getAttribute("referrerpolicy")).toBe("no-referrer");
+    expect(wallet?.textContent).toContain("öppnas i ny flik");
+    expect(requests("lookup_gift_card")).toHaveLength(0);
+    expect(requests("create-booking")).toHaveLength(0);
+  });
+
   it("räknar på styckpriset och skickar endast koden i kassans metadata", async () => {
     await openBooking();
     await apply("  test-gift-700  ");
