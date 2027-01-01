@@ -55,6 +55,12 @@ export function SiteFooter() {
             <p><a href={telUrl()} className={`${target} hover:text-hoa-gold`}>073-349 08 36</a></p>
             <p className="mt-2">{formatAddress()}</p>
           </address>
+          <nav aria-label="För personal" className="mt-8">
+            <p className={head}>För personal</p>
+            <a href="/team" referrerPolicy="no-referrer" rel="noreferrer nofollow" className={`mt-2 ${linkClass}`}>
+              Mitt team
+            </a>
+          </nav>
         </div>
       </Container>
       <div className="border-t border-hoa-line">

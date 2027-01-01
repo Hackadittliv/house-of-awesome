@@ -70,7 +70,7 @@ export function referralHref(href: string, value: unknown): string {
   }
   if (url.username || url.password || url.origin !== (internal ? "https://houseofawesome.se" : LIA_ORIGIN)) return href;
   if (url.pathname === "/medlemskap" && url.hash === "#inbjudan") return href;
-  if (/^\/(?:avboka|boka\/tack|presentkort\/tack|auth|admin|villkor|integritetspolicy|halsoambassador)(?:\/|$)/.test(url.pathname)) return href;
+  if (/^\/(?:avboka|boka\/tack|presentkort\/tack|auth|admin|team|villkor|integritetspolicy|halsoambassador)(?:\/|$)/.test(url.pathname)) return href;
   // Preserve destinations which already have an explicit referral, including legacy codes.
   if (url.searchParams.has("ref") || url.searchParams.has("amb")) return href;
   url.searchParams.set("ref", code);
