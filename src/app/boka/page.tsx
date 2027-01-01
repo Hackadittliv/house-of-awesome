@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { WalletLink } from "@/components/WalletLink";
 import { BookingUnavailable } from "@/components/booking/BookingUnavailable";
 import { CancelLinkForwarder } from "@/components/booking/CancelLinkForwarder";
+import { TherapistDirectory } from "@/components/booking/TherapistDirectory";
 import { AgreedActivity } from "@/components/giftcard/AgreedActivity";
 import { ANNE_BOOKING_URL, anneRequestDetail } from "@/lib/anne";
 import { bookingEnabled } from "@/lib/booking/config";
@@ -115,6 +116,8 @@ export default function BookingIndexPage() {
               ))}
             </ul>
           </section>
+
+          <TherapistDirectory />
 
           <section aria-labelledby="request" className="space-y-5">
             <div className="space-y-2">

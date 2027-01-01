@@ -1,4 +1,5 @@
 import { CtaLink } from "@/components/CtaLink";
+import { TherapistDirectory } from "@/components/booking/TherapistDirectory";
 import { FaqSection } from "@/components/FaqSection";
 import { Avatar, Card, Grid, Hero, Section, Soon } from "@/components/v2/ui";
 import { SHORT_CALL_SLUG, bookingUrl, inquiryUrl } from "@/lib/links";
@@ -58,6 +59,7 @@ export default function Page() {
           </Card>
         </Grid>
       </Section>
+      <TherapistDirectory standalone />
       <Section id="rebecca" eyebrow="Healing · EMHT" title={REBECCA.name} lead="Energimedicinsk healingterapi, på plats i huset eller på distans." band>
         <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6 md:grid-cols-[auto_1fr]">
           <div className="flex justify-center md:block">
@@ -85,7 +87,7 @@ export default function Page() {
               {p.services.length ? (
                 <ul className="text-sm">
                   {p.services.map((s) => (
-                    <li key={s.href}>
+                    <li key={s.name}>
                       <a href={s.href} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-between gap-3 py-1 text-hoa-ink underline-offset-4 hover:decoration-2">
                         <span className="min-w-0">{s.name}</span>
                         <span className="shrink-0 text-hoa-gold">{s.price}</span>

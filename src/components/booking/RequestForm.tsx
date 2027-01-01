@@ -36,6 +36,10 @@ export function RequestFields({ serviceSlug, serviceName, route, options, accoun
   const [honeypot, setHoneypot] = useState("");
   const [acknowledged, setAcknowledged] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error" | "limited">("idle");
+  const context = [serviceName ? `${t.requestService}: ${serviceName}` : null, option ? `${t.requestOption}: ${option}` : null]
+    .filter(Boolean).join("\n\n");
+  // request-consultation tillåter 2 000 tecken inklusive tjänstens och terapeutens namn.
+  const messageLimit = Math.min(1800, 2000 - context.length - 2);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -48,7 +52,7 @@ export function RequestFields({ serviceSlug, serviceName, route, options, accoun
         email: email.trim(),
         phone: phone.trim(),
         interestType: interestFor(serviceSlug),
-        message: [serviceName ? `${t.requestService}: ${serviceName}` : null, option ? `${t.requestOption}: ${option}` : null, message.trim() || null].filter(Boolean).join("\n\n"),
+        message: [context, message.trim()].filter(Boolean).join("\n\n"),
         ambassadorCode: reach.accepted,
         sourceSlug: serviceSlug ? `hoa:${serviceSlug}` : "hoa",
         honeypot,
@@ -96,7 +100,7 @@ export function RequestFields({ serviceSlug, serviceName, route, options, accoun
       {serviceSlug === massage.slug ? (
         <p className="text-sm text-hoa-ink-muted">{t.massagePrivacy}</p>
       ) : (
-        <Field label={t.message} name="message" multiline maxLength={1800} value={message} onChange={setMessage} />
+        <Field label={t.message} name="message" multiline maxLength={messageLimit} value={message} onChange={setMessage} />
       )}
       <div aria-hidden="true" className="hidden">
         <label>
