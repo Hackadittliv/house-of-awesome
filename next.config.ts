@@ -57,7 +57,11 @@ const nextConfig: NextConfig = {
     ],
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Next sätter den globala policyn före svaret från /team.
+      { source: "/team", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
+    ];
   },
   async redirects() {
     return [
